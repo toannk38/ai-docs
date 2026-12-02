@@ -14,7 +14,7 @@ HOST    ?= 0.0.0.0
 # Chỉ những thứ trang web cần (gói phát hành) — máy chủ xem thử không phơi qa/, tools/, docs/…
 RELEASE := index.html chapters assets logo
 
-.PHONY: help install build check leaks verify test test-py test-node test-capture typecheck baseline package serve clean
+.PHONY: help install build check leaks verify test test-py test-node test-capture typecheck baseline package deploy serve clean
 
 help: ## Hiện danh sách lệnh
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36mmake %-13s\033[0m %s\n", $$1, $$2}'
@@ -53,6 +53,9 @@ baseline: ## Đối chiếu 18 chương không thuộc Amazon Quick với bản 
 
 package: ## Build + kiểm tra + đóng gói zip vào html_docs/dist/
 	$(PY) $(SITE)/tools/package_site.py
+
+deploy: ## Đóng gói rồi đưa file zip lên branch release/<yyyymmdd> và push (BRANCH=… NO_PUSH=1 để đổi)
+	$(PY) $(SITE)/tools/deploy_release.py $(if $(BRANCH),--branch $(BRANCH)) $(if $(NO_PUSH),--no-push)
 
 serve: ## Xem thử trang qua http://<máy>:PORT (chỉ phục vụ gói phát hành)
 	@rm -rf $(PREVIEW) && mkdir -p $(PREVIEW)

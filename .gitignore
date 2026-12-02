@@ -12,3 +12,8 @@ tmp/
 demo_docs/
 .superpowers/sdd
 .claude
+# Slide thuyết trình và video (giữ cục bộ, không commit)
+presentations/
+
+# File nén (không đưa vào repo)
+*.rar
