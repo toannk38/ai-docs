@@ -8,7 +8,10 @@
 const { DOCS, task, fig } = require("./common");
 
 const PORTAL = "https://nab-opba-ai.awsapps.com/start";
-const PORTAL_BACKUP = "https://ssoins-7223f5880341d54d.portal.us-east-1.app.aws";
+const PORTAL_BACKUP = "https://ssoins-7223f5880341d54d.portal.us-east-1.app.aws"; // link AWS access portal dự phòng
+const MAIL_URL = "https://mail.namabank.com.vn/"; // webmail nhận mã OTP của tài khoản cấp theo đơn vị
+const MAIL = `[${MAIL_URL}](${MAIL_URL})`;
+const UNIT_USER = "svc.999.awsr1"; // ví dụ giả, không phải tài khoản thật
 const QUICK_LINK = "https://us-east-1.quicksight.aws.amazon.com/sn/account/opba-ai/start";
 const CAPTURED = { capturedAt: "2026-11-19" };
 const PROVIDED = { flow: "ảnh do NAB cung cấp", capturedAt: "2026-11-20" };
@@ -55,24 +58,41 @@ module.exports = [
     title: "Kích hoạt tài khoản",
     summary: "Mỗi người dùng chỉ cần kích hoạt tài khoản **một lần**, vào lần đăng nhập đầu tiên. Việc kích hoạt gồm 3 phần: nhận mã qua email, đặt mật khẩu mới và đăng ký xác thực 2 lớp (2FA).",
     statusText: "Làm một lần, vào lần đăng nhập đầu tiên. Từ lần sau chỉ cần đăng nhập theo trang 11.2, 11.3 hoặc 11.4.",
-    searchKeywords: ["kích hoạt", "lần đầu", "đăng nhập lần đầu", "mật khẩu mới", "verification code", "mã xác minh", "mfa", "2fa", "authenticator", "assign mfa", "qr", "google authenticator", "microsoft authenticator", "aws sso", "quên mật khẩu"],
+    searchKeywords: ["kích hoạt", "lần đầu", "đăng nhập lần đầu", "mật khẩu mới", "verification code", "mã xác minh", "mfa", "2fa", "authenticator", "assign mfa", "qr", "google authenticator", "microsoft authenticator", "aws sso", "quên mật khẩu", "security", "register device", "maxed out", "đăng ký thêm mfa", "svc", "username", "otp", "mail.namabank", "link dự phòng"],
     capture: PROVIDED,
     objectives: [
       "Nhận mã xác minh qua email và đặt mật khẩu mới.",
       "Đăng ký xác thực 2 lớp (2FA) bằng ứng dụng xác thực và bấm **Assign MFA** để gắn vào tài khoản.",
     ],
     prerequisites: [
-      "**Username** do quản trị viên cấp (ví dụ: `user_demo`).",
-      "**Email công việc** đã đăng ký với tài khoản, để nhận mã xác minh.",
+      `**Username** do quản trị viên cấp. Tài khoản cấp theo đơn vị có dạng \`svc.<mã đơn vị>.awsr<số>\`, ví dụ \`${UNIT_USER}\`. Cách tách username xem bảng **Cách đọc thông tin tài khoản** bên dưới.`,
+      `**Email đi kèm tài khoản**, để nhận mã xác minh (OTP). Tài khoản cấp theo đơn vị dùng email là username thêm đuôi \`@namabank.com.vn\`, ví dụ \`${UNIT_USER}@namabank.com.vn\`. Bạn đăng nhập email này tại ${MAIL} để nhận mã OTP kích hoạt tài khoản. Tài khoản cấp riêng cho cá nhân thì dùng email công việc đã đăng ký.`,
       "**Điện thoại đã cài một trong hai ứng dụng xác thực**: Google Authenticator hoặc Microsoft Authenticator.",
-      `**Đường dẫn đăng nhập (portal URL)** của tài khoản Live: ${link(PORTAL)}`,
+      `**Đường dẫn đăng nhập (portal URL)** của tài khoản Live: ${link(PORTAL)}\nNếu link này báo lỗi hoặc không mở được, sử dụng link dự phòng: ${link(PORTAL_BACKUP)}`,
+    ],
+    linkBoxes: [
+      { label: "Link AWS access portal", url: PORTAL },
+      { label: "Link AWS access portal dự phòng", url: PORTAL_BACKUP },
+      { label: "Link đăng nhập email Nam A Bank (nhận mã OTP)", url: MAIL_URL },
+    ],
+    tables: [
+      {
+        caption: "Cách đọc thông tin tài khoản cấp theo đơn vị",
+        headers: ["Dòng", "Ví dụ", "Ý nghĩa", "Khi đăng nhập"],
+        rows: [
+          ["1", `\`${UNIT_USER}\``, "Username", "**Chỉ nhập dòng này** vào ô Username"],
+          ["2", "Nam A Bank Don vi Demo", "Tên đơn vị", "Không nhập"],
+          ["3–5", "Enabled / None / Manual", "Thông tin quản trị: trạng thái, MFA, cách tạo", "Không nhập"],
+          ["Email", `\`${UNIT_USER}@namabank.com.vn\``, "Username thêm đuôi `@namabank.com.vn`", `Đăng nhập tại ${MAIL} để nhận mã OTP`],
+        ],
+      },
     ],
     walkthroughs: [
       {
         title: "Bước 1: Truy cập portal và nhập username",
         steps: [
-          `Mở trình duyệt, vào đường dẫn portal: ${link(PORTAL)}`,
-          "Tại màn hình **Sign in**, nhập **Username** được cấp vào ô Username.",
+          `Mở trình duyệt, vào đường dẫn portal: ${link(PORTAL)}\nNếu link này báo lỗi hoặc không mở được, sử dụng link dự phòng: ${link(PORTAL_BACKUP)}`,
+          `Tại màn hình **Sign in**, nhập **Username** được cấp vào ô Username. Chỉ nhập phần username (ví dụ \`${UNIT_USER}\`), không nhập tên đơn vị hay đuôi \`@namabank.com.vn\`.`,
           {
             text: "Bấm **Next**.",
             figure: img("11-1", "11-1-01-sign-in.png", "Màn hình Sign in: nhập Username rồi bấm Next"),
@@ -82,7 +102,7 @@ module.exports = [
       },
       {
         title: "Bước 2: Nhập mã xác minh gửi về email",
-        intro: "Sau khi bạn bấm Next, AWS gửi một email có tiêu đề **Verify your identity** đến hòm thư của bạn.",
+        intro: `Sau khi bạn bấm Next, AWS gửi một email có tiêu đề **Verify your identity** đến **email đi kèm tài khoản**. Với tài khoản cấp theo đơn vị, đăng nhập \`<username>@namabank.com.vn\` tại ${MAIL} để mở thư.`,
         steps: [
           "Mở email, lấy dãy 6 chữ số ở mục **Verification code**.",
           {
@@ -130,7 +150,7 @@ module.exports = [
               "Sau khi quét, ứng dụng hiện một tài khoản mới tên **AWS SSO** kèm username của bạn. Bên dưới là một mã 6 số, cứ 30 giây đổi một lần.",
             ],
             figure: img("11-1", "11-1-05-authenticator-app-aws-sso.jpg", "Microsoft Authenticator sau khi quét: tài khoản AWS SSO kèm username và mã 6 số"),
-            notes: [{ tone: "info", text: "**Hãy lưu lại mã QR này** và cất ở nơi an toàn. Có thể chụp màn hình, hoặc bấm *Show secret key* để chép khóa bí mật. Bạn sẽ cần mã này khi chia sẻ tài khoản cho người dùng khác trong đơn vị hoặc khi đổi điện thoại. Nếu mất mã QR, bạn phải nhờ quản trị viên đặt lại MFA. Không gửi mã QR qua kênh công khai, vì ai có nó cũng tạo được mã đăng nhập." }],
+            notes: [{ tone: "info", text: "**Hãy lưu lại mã QR này** và cất ở nơi an toàn. Có thể chụp màn hình, hoặc bấm *Show secret key* để chép khóa bí mật. Bạn sẽ cần mã này khi chia sẻ tài khoản cho người dùng khác trong đơn vị hoặc khi đổi điện thoại. Nếu lỡ chưa lưu, xem phần **Nếu chưa lưu mã QR: đăng ký thêm MFA** ngay bên dưới. Không gửi mã QR qua kênh công khai, vì ai có nó cũng tạo được mã đăng nhập." }],
           },
           {
             text: "**Mục 3: Nhập mã và bấm Assign MFA.**",
@@ -144,6 +164,35 @@ module.exports = [
           },
         ],
         verify: "Hệ thống báo gắn MFA thành công. Chỉ rời trang sau khi thấy thông báo này.",
+      },
+      {
+        title: "Nếu chưa lưu mã QR: đăng ký thêm MFA",
+        intro: "Dùng khi bạn đã kích hoạt xong nhưng chưa lưu mã QR, mà cần chia sẻ mã cho người dùng khác trong đơn vị hoặc chuyển sang điện thoại mới. Bạn cần đăng nhập được bằng thiết bị MFA hiện có.",
+        steps: [
+          `Đăng nhập AWS access portal (trang ${page("11.2", "portal", "Đăng nhập qua AWS access portal")}).`,
+          {
+            text: "Bấm tên tài khoản ở góc phải trên, chọn **Security**.",
+            figure: img("11-1", "11-1-07-portal-menu-security.png", "Menu tài khoản trên AWS access portal: chọn Security (tên và email đã che)"),
+          },
+          {
+            text: "Xem danh sách **Multi-factor authentication (MFA) devices** để biết tài khoản đang có mấy thiết bị.",
+            compare: {
+              wrong: { label: "✗ Đã có 2 thiết bị", text: "Chưa đăng ký thêm được. Phải xoá 1 thiết bị cũ trước khi đăng ký thêm.", figure: img("11-1", "11-1-09-security-hai-thiet-bi.png", "Trang Security có 2 thiết bị MFA: chọn thiết bị cũ rồi bấm Delete (tên thiết bị đã che)", "Đã có 2 thiết bị: xoá 1 thiết bị cũ") },
+              right: { label: "✓ Mới có 1 thiết bị", text: "Đăng ký thêm được ngay: bấm **Register device**.", figure: img("11-1", "11-1-08-security-mot-thiet-bi.png", "Trang Security có 1 thiết bị MFA: bấm Register device để đăng ký thêm (tên thiết bị đã che)", "Mới có 1 thiết bị: bấm Register device") },
+            },
+            notes: [{ tone: "info", text: "Mỗi tài khoản có **tối đa 2 thiết bị MFA** loại Authenticator app, và luôn phải còn **ít nhất 1 thiết bị**. Vì vậy chỉ xoá thiết bị cũ khi tài khoản đang có đủ 2 thiết bị." }],
+          },
+          {
+            text: "**Nếu đã có 2 thiết bị:** chọn thiết bị cũ không còn dùng (nút tròn đầu dòng), rồi bấm **Delete**. Không xoá thiết bị bạn đang dùng để đăng nhập. Nếu bỏ qua bước này, khi bấm **Register device** sẽ báo lỗi **You've maxed out**.",
+            figure: img("11-1", "11-1-10-mfa-maxed-out.png", "Lỗi You've maxed out khi tài khoản đã có đủ 2 thiết bị MFA"),
+          },
+          "Bấm **Register device**.",
+          {
+            text: "Làm lại như **Bước 4** và **Bước 5** ở trên: chọn **Authenticator app**, quét mã QR mới, nhập mã rồi bấm **Assign MFA**.",
+            notes: [{ tone: "warning", text: "**Lần này hãy lưu lại mã QR** (chụp màn hình hoặc bấm *Show secret key* để chép khóa bí mật) trước khi bấm Assign MFA. Chỉ chia sẻ mã cho người trong team được giao dùng chung tài khoản, không gửi qua kênh công khai." }],
+          },
+        ],
+        verify: "Trang Security hiện thêm thiết bị mới trong danh sách MFA devices.",
       },
     ],
     sections: [
@@ -165,11 +214,13 @@ module.exports = [
           {
             headers: ["Tình huống", "Cách xử lý"],
             rows: [
-              ["Không nhận được email mã xác minh", "Kiểm tra thư mục Spam/Junk, rồi quay lại Bước 1 để gửi lại mã. Nếu vẫn không có, liên hệ quản trị viên để kiểm tra email đã đăng ký."],
+              ["Link portal báo lỗi hoặc không mở được", `Sử dụng link AWS access portal dự phòng: ${link(PORTAL_BACKUP)}\nNếu cả hai link đều không mở được, liên hệ Khối CNTT.`],
+              ["Không nhận được email mã xác minh", `Kiểm tra đúng hộp thư: tài khoản cấp theo đơn vị nhận mã ở \`<username>@namabank.com.vn\` (đăng nhập tại ${MAIL}), không phải email cá nhân. Sau đó kiểm tra thư mục Spam/Junk, rồi quay lại Bước 1 để gửi lại mã. Nếu vẫn không có, liên hệ quản trị viên để kiểm tra email đã đăng ký.`],
               ["Mã xác minh báo hết hạn", "Mã chỉ dùng được trong 10 phút. Làm lại từ Bước 1 để nhận mã mới."],
               ["Đã quét QR nhưng khi đăng nhập báo sai mã MFA", "Gần như chắc chắn là đã quên bấm **Assign MFA**. Liên hệ quản trị viên để đặt lại MFA, xóa tài khoản AWS SSO cũ trong ứng dụng rồi làm lại Bước 5."],
               ["Nhập đúng mã nhưng vẫn báo sai", "Giờ trên điện thoại bị lệch. Bật chế độ ngày giờ tự động, rồi nhập mã ngay khi mã vừa đổi."],
-              ["Đổi hoặc mất điện thoại", "Dùng mã QR hoặc secret key đã lưu ở Bước 5 để quét lại trên máy mới. Nếu không còn mã QR, nhờ quản trị viên đặt lại MFA."],
+              ["Đổi hoặc mất điện thoại", "Dùng mã QR hoặc secret key đã lưu ở Bước 5 để quét lại trên máy mới. Nếu chưa lưu mã QR nhưng vẫn đăng nhập được, đăng ký thêm MFA trong **Security** (phần *Nếu chưa lưu mã QR* ở trên). Nếu không còn thiết bị nào để đăng nhập, nhờ quản trị viên đặt lại MFA."],
+              ["Báo **You've maxed out** khi bấm Register device", "Tài khoản đã có đủ 2 thiết bị MFA. Trong trang **Security**, xoá thiết bị cũ không còn dùng (**Delete**) rồi đăng ký lại."],
               ["Quên mật khẩu", "Ở màn hình nhập mật khẩu, bấm **Forgot password** (Quên mật khẩu). AWS sẽ gửi email xác thực để bạn tự đặt lại mật khẩu. Nếu không nhận được email hoặc vẫn không đặt lại được, hãy liên hệ quản trị viên."],
             ],
           },
@@ -178,7 +229,7 @@ module.exports = [
     ],
     faqs: [
       ["Đã quét QR nhưng khi đăng nhập báo sai mã MFA?", "Gần như chắc chắn là đã quên bấm Assign MFA. Liên hệ quản trị viên để đặt lại MFA, xóa tài khoản AWS SSO cũ trong ứng dụng rồi làm lại Bước 5."],
-      ["Vì sao phải lưu lại mã QR?", "Bạn sẽ cần mã này khi chia sẻ tài khoản cho người dùng khác trong đơn vị hoặc khi đổi điện thoại. Nếu mất mã QR, bạn phải nhờ quản trị viên đặt lại MFA. Không gửi mã QR qua kênh công khai."],
+      ["Vì sao phải lưu lại mã QR?", "Bạn sẽ cần mã này khi chia sẻ tài khoản cho người dùng khác trong đơn vị hoặc khi đổi điện thoại. Nếu chưa lưu, bạn vẫn đăng ký thêm được thiết bị MFA trong mục Security của portal (tối đa 2 thiết bị). Không gửi mã QR qua kênh công khai."],
       ["Quên mật khẩu thì làm sao?", "Ở màn hình nhập mật khẩu, bấm Forgot password. AWS sẽ gửi email xác thực để bạn tự đặt lại mật khẩu. Nếu không nhận được email, liên hệ quản trị viên."],
     ],
     controls: loginControls,

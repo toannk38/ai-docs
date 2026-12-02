@@ -192,6 +192,22 @@ def release_text_files(root: Path) -> list[Path]:
     return files
 
 
+_LINK_A = r'<a\b[^>]*?\bhref="(?P<href>[^"]+)"[^>]*>.*?</a>'
+_LINK_CODE = r'<(?P<tag>code|pre)\b[^>]*>\s*(?P<text>[^<]+?)\s*</(?P=tag)>'
+_LINK_THEN_CODE = re.compile(_LINK_A + r"\s*" + _LINK_CODE, re.S)
+_CODE_THEN_LINK = re.compile(_LINK_CODE + r"\s*" + _LINK_A, re.S)
+
+
+def duplicated_link_urls(html: str) -> list[str]:
+    """URL hiển thị lặp: vừa trong <a href> vừa trong <code>/<pre> đứng ngay cạnh (chỉ cách nhau khoảng trắng)."""
+    found: list[str] = []
+    for pattern in (_LINK_THEN_CODE, _CODE_THEN_LINK):
+        for match in pattern.finditer(html):
+            if match.group("href") == match.group("text") and match.group("href") not in found:
+                found.append(match.group("href"))
+    return found
+
+
 def run() -> list[str]:
     errors: list[str] = []
 
@@ -608,6 +624,13 @@ def run() -> list[str]:
         if chapter_02_reference.search(path.read_text(encoding="utf-8")):
             errors.append(
                 f"{path.name}: Chapter 02 reference must include its Vietnamese title"
+            )
+
+    for path in html_paths:
+        duplicates = duplicated_link_urls(path.read_text(encoding="utf-8"))
+        if duplicates:
+            errors.append(
+                f"{path.relative_to(ROOT)}: link shown twice (<a> plus adjacent <code>/<pre>): {', '.join(duplicates)}"
             )
 
     code_files = html_paths + list((ROOT / "assets" / "js").glob("*.js"))

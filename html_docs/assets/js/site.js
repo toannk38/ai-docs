@@ -238,6 +238,46 @@
     });
   }
 
+  // Nút "Sao chép" cạnh link (.copy-btn[data-copy]): chép URL, báo kết quả 1,5 giây rồi trả lại chữ cũ.
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    // Trang mở qua http (không phải https/file) không có Clipboard API: chép qua ô chữ tạm.
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (error) { ok = false; }
+      document.body.removeChild(area);
+      if (ok) resolve(); else reject(new Error("copy failed"));
+    });
+  }
+
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest ? event.target.closest(".copy-btn[data-copy]") : null;
+    if (!button) return;
+    var label = button.getAttribute("data-label") || button.textContent;
+    button.setAttribute("data-label", label);
+    window.clearTimeout(button._copyTimer);
+    function show(text, state) {
+      button.textContent = text;
+      button.classList.remove("is-copied", "is-failed");
+      if (state) button.classList.add(state);
+      button._copyTimer = window.setTimeout(function () {
+        button.textContent = label;
+        button.classList.remove("is-copied", "is-failed");
+      }, 1500);
+    }
+    copyText(button.getAttribute("data-copy")).then(
+      function () { show("Đã chép", "is-copied"); },
+      function () { show("Không chép được", "is-failed"); }
+    );
+  });
+
   window.addEventListener("resize", function () {
     if (!isMobile()) setMobileMenu(false);
   });
