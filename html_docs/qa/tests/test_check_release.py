@@ -50,3 +50,38 @@ def test_release_package_files(check_release, tmp_path):
         p.write_text("x", encoding="utf-8")
     names = {p.relative_to(tmp_path).as_posix() for p in check_release.release_text_files(tmp_path)}
     assert names == {"index.html", "chapters/a.html", "assets/css/s.css", "assets/js/s.js"}
+
+
+# --- Link hiển thị lặp: một URL vừa trong <a> vừa trong <code>/<pre> ngay bên cạnh ---
+
+URL = "https://nab-opba-ai.awsapps.com/start"
+
+
+def test_duplicate_link_a_then_code(check_release):
+    html = f'<div><a href="{URL}">{URL}</a>\n  <code class="x">{URL}</code></div>'
+    assert check_release.duplicated_link_urls(html) == [URL]
+
+
+def test_duplicate_link_a_then_pre(check_release):
+    html = f'<a href="{URL}" target="_blank">{URL}</a><pre>{URL}</pre>'
+    assert check_release.duplicated_link_urls(html) == [URL]
+
+
+def test_duplicate_link_code_then_a(check_release):
+    html = f'<code>{URL}</code> <a href="{URL}">mở portal</a>'
+    assert check_release.duplicated_link_urls(html) == [URL]
+
+
+def test_duplicate_link_ignores_other_url_and_separated_content(check_release):
+    other = "https://mail.namabank.com.vn/"
+    assert check_release.duplicated_link_urls(f'<a href="{URL}">{URL}</a><code>{other}</code>') == []
+    assert check_release.duplicated_link_urls(f'<a href="{URL}">{URL}</a><p>Ghi chú</p><code>{URL}</code>') == []
+
+
+def test_info_card_with_copy_button_is_not_duplicate(check_release):
+    html = (
+        f'<div class="info-card"><span class="info-label">Link</span>'
+        f'<a class="info-link" href="{URL}" target="_blank" rel="noopener">{URL}</a>'
+        f'<button type="button" class="copy-btn" data-copy="{URL}">Sao chép</button></div>'
+    )
+    assert check_release.duplicated_link_urls(html) == []

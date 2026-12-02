@@ -52,12 +52,6 @@ test("compare block renders wrong and right cards", () => {
   assert.match(html, /compare-wrong[\s\S]*Nhập email[\s\S]*compare-right[\s\S]*Nhập opba-ai/);
 });
 
-test("link boxes show clickable link and copyable text", () => {
-  const html = rq.renderLinkBoxes([{ label: "Link chính", url: "https://nab-opba-ai.awsapps.com/start" }]);
-  assert.match(html, /<a href="https:\/\/nab-opba-ai\.awsapps\.com\/start"[^>]*>/);
-  assert.match(html, /<code[^>]*>https:\/\/nab-opba-ai\.awsapps\.com\/start<\/code>/);
-});
-
 test("troubleshooting table has see/why/do columns", () => {
   const html = rq.renderTroubleshooting([{ symptom: "Invalid account name", cause: "Nhập email", action: "Nhập opba-ai" }], "../");
   assert.match(html, /<th scope="col">Thấy gì<\/th><th scope="col">Vì sao<\/th><th scope="col">Làm gì<\/th>/);
@@ -90,6 +84,8 @@ test("inline renders markdown links, external ones open in a new tab", () => {
 
 test("inline renders *italic* but leaves a lone star alone", () => {
   assert.equal(rq.inline("Không chọn *Security key*."), "Không chọn <em>Security key</em>.");
+  // "\n" trong câu chữ -> xuống dòng
+  assert.equal(rq.inline("Dòng một.\nDòng **hai**."), "Dòng một.<br>Dòng <strong>hai</strong>.");
   assert.equal(rq.inline("Các trang có dấu * là giới hạn; dấu * khác"), "Các trang có dấu * là giới hạn; dấu * khác");
   assert.equal(rq.inline("Đậm **A** và `user_demo`"), "Đậm <strong>A</strong> và <code>user_demo</code>");
 });
@@ -152,4 +148,16 @@ test("group page renders the concepts section right after objectives", () => {
 
 test("pages without concepts have no concepts section", () => {
   assert.doesNotMatch(render("12.1"), /hieu-nhanh/);
+});
+
+test("renderLinkBoxes: mỗi link hiển thị một lần, kèm nút Sao chép", () => {
+  const url = "https://nab-opba-ai.awsapps.com/start";
+  const html = rq.renderLinkBoxes([{ label: "Link AWS access portal", url, note: "Ghi chú `opba-ai`." }]);
+  assert.match(html, /<div class="info-card">/);
+  assert.match(html, /<span class="info-label">Link AWS access portal<\/span>/);
+  assert.ok(html.includes(`<a class="info-link" href="${url}" target="_blank" rel="noopener">${url}</a>`));
+  assert.ok(html.includes(`<button type="button" class="copy-btn" data-copy="${url}">Sao chép</button>`));
+  assert.equal(html.split(url).length - 1, 3, "URL chỉ có ở href, chữ link và data-copy");
+  assert.doesNotMatch(html, /<code[^>]*>https?:|<pre/);
+  assert.match(html, /<p class="info-note">Ghi chú <code>opba-ai<\/code>\.<\/p>/);
 });

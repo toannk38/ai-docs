@@ -12,7 +12,7 @@ const STAR = '<span class="limited-star" title="Tính năng giới hạn user">*
 const STOP_RULE =
   '<div class="callout warning"><strong>Nguyên tắc dừng</strong><p>Nếu không xác định được quyền dữ liệu, tính năng được phép, nguồn kiểm chứng hoặc người chịu trách nhiệm cuối, hãy dừng thao tác và liên hệ Khối CNTT/đơn vị kiểm soát.</p></div>';
 
-/** Escape rồi cho phép **đậm**, *nghiêng*, `mã` và [link](url) trong câu chữ. */
+/** Escape rồi cho phép **đậm**, *nghiêng*, `mã`, [link](url) và xuống dòng ("\n") trong câu chữ. */
 function inline(text) {
   const codes = [];
   const out = esc(text)
@@ -23,7 +23,7 @@ function inline(text) {
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) =>
       /^https?:/.test(href) ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>` : `<a href="${href}">${label}</a>`,
     );
-  return out.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[Number(i)]}</code>`);
+  return out.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[Number(i)]}</code>`).replace(/\n/g, "<br>");
 }
 
 /** Bảng của trang Quick: ô cho phép định dạng như câu chữ (đậm, mã, link). */
@@ -106,15 +106,16 @@ function renderFiguredSteps(steps, rootPrefix) {
     .join("")}</ol>`;
 }
 
+/** Link cần dùng: mỗi link hiện một lần (nhãn + link bấm được + nút Sao chép); site.js xử lý nút. */
 function renderLinkBoxes(boxes) {
   if (!boxes?.length) return "";
-  return `<div class="link-box-list">${boxes
+  return `<div class="info-card-list">${boxes
     .map(
-      (box) => `<div class="link-box">
-      <strong>${inline(box.label)}</strong>
-      <a href="${esc(box.url)}" target="_blank" rel="noopener noreferrer">${esc(box.url)}</a>
-      <code class="link-box-copy">${esc(box.url)}</code>
-      ${box.note ? `<p>${inline(box.note)}</p>` : ""}
+      (box) => `<div class="info-card">
+      <span class="info-label">${inline(box.label)}</span>
+      <a class="info-link" href="${esc(box.url)}" target="_blank" rel="noopener">${esc(box.url)}</a>
+      <button type="button" class="copy-btn" data-copy="${esc(box.url)}">Sao chép</button>
+      ${box.note ? `<p class="info-note">${inline(box.note)}</p>` : ""}
     </div>`,
     )
     .join("")}</div>`;

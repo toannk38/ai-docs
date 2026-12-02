@@ -393,10 +393,18 @@ code { padding: .1em .32em; border-radius: 4px; background: var(--slate-100); co
 .compare-badge { display: inline-block; margin-bottom: 6px; font-weight: 800; }
 .compare-badge.wrong { color: var(--danger); }
 .compare-badge.right { color: var(--success); }
-.link-box-list { display: grid; gap: 10px; margin: 12px 0; }
-.link-box { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--slate-200); border-left: 4px solid var(--nab-blue); border-radius: 10px; background: var(--nab-blue-light); }
-.link-box a { overflow-wrap: anywhere; font-weight: 650; }
-.link-box-copy { overflow-wrap: anywhere; user-select: all; color: var(--slate-700); font-size: .82rem; }
+/* Link cần dùng: nhãn + link + nút Sao chép trên một dòng khi đủ rộng, tự xuống dòng khi hẹp */
+.info-card-list { display: grid; gap: 10px; margin: 12px 0; }
+.info-card { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .5rem; row-gap: .25rem; padding: 12px 14px; border: 1px solid var(--slate-200); border-left: 4px solid var(--nab-blue); border-radius: 10px; background: var(--nab-blue-light); }
+.info-label { font-weight: 600; }
+.info-label::after { content: ":"; }
+.info-link { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.copy-btn { flex: none; padding: 2px 10px; border: 1px solid var(--slate-300); border-radius: 999px; background: #fff; color: var(--nab-blue); font: inherit; font-size: .8rem; font-weight: 600; line-height: 1.6; cursor: pointer; }
+.copy-btn:hover { border-color: var(--nab-blue); background: var(--nab-blue-light); }
+.copy-btn:focus-visible { outline: 2px solid var(--nab-blue); outline-offset: 2px; }
+.copy-btn.is-copied { border-color: var(--success); color: var(--success); }
+.copy-btn.is-failed { border-color: var(--danger); color: var(--danger); }
+.info-note { flex-basis: 100%; margin: 4px 0 0; color: var(--slate-700); font-size: .9rem; }
 .video-figure { margin: 12px 0; }
 .video-figure video { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 10px; background: var(--slate-900); }
 .video-figure figcaption { margin-top: 6px; color: var(--slate-600); font-size: .85rem; }
