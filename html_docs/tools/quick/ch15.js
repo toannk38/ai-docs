@@ -18,7 +18,7 @@ const flowControls = [
 const CONCEPTS_RUN_FLOW = {
   intro: "Flow giúp làm lại một việc nhiều bước chỉ bằng một lần bấm, với kết quả theo cùng một khuôn.",
   chain: [
-    { term: "Đầu vào", note: "Bạn nhập chữ hoặc tải tệp" },
+    { term: "Đầu vào", note: "Người dùng nhập chữ hoặc tải tệp" },
     { term: "Các bước", note: "AI xử lý lần lượt theo thứ tự đã định" },
     { term: "Kết quả", note: "Văn bản, bảng, tệp tải về" },
   ],
@@ -31,7 +31,7 @@ const CONCEPTS_RUN_FLOW = {
     },
     {
       term: "Flow mẫu và flow được chia sẻ",
-      what: "**Flow library** có flow mẫu (nhãn **Pre-built**) chạy được ngay, và các flow đồng nghiệp chia sẻ cho bạn. Với flow được chia sẻ quyền **Viewer**, bạn chạy được bản đã xuất bản (Published) nhưng không sửa.",
+      what: "**Flow library** có flow mẫu (nhãn **Pre-built**) chạy được ngay, và các flow đồng nghiệp chia sẻ cho người dùng. Với flow được chia sẻ quyền **Viewer**, người dùng chạy được bản đã xuất bản (Published) nhưng không sửa.",
     },
     {
       term: "Lần chạy (run)",
@@ -43,11 +43,11 @@ const CONCEPTS_RUN_FLOW = {
     },
     {
       term: "Lịch chạy",
-      what: "Nút **Create trigger** đặt flow chạy tự động hằng ngày, hằng tuần hoặc hằng tháng với đầu vào mặc định. Lịch chạy là riêng của bạn; lịch sử chạy giữ 30 ngày.",
+      what: "Nút **Create trigger** đặt flow chạy tự động hằng ngày, hằng tuần hoặc hằng tháng với đầu vào mặc định. Lịch chạy là riêng của người dùng; lịch sử chạy giữ 30 ngày.",
       use: "Báo cáo định kỳ sau khi flow đã chạy thử ổn định.",
     },
   ],
-  callout: { tone: "warning", text: "Khi đặt lịch cho flow có bước hành động (ghi vào ứng dụng khác), **không bật Run with no confirmation**: để tắt, mỗi hành động sẽ chờ bạn xem và xác nhận." },
+  callout: { tone: "warning", text: "Khi đặt lịch cho flow có bước hành động (ghi vào ứng dụng khác), **không bật Run with no confirmation**: để tắt, mỗi hành động sẽ chờ người dùng xem và xác nhận." },
 };
 
 const CONCEPTS_BUILD_FLOW = {
@@ -59,7 +59,7 @@ const CONCEPTS_BUILD_FLOW = {
     },
     {
       term: "Bước dữ liệu",
-      what: "**Quick data** lấy từ Space, kho tri thức; **Dashboards and topics** lấy số liệu từ dashboard, topic bạn có quyền.",
+      what: "**Quick data** lấy từ Space, kho tri thức; **Dashboards and topics** lấy số liệu từ dashboard, topic người dùng có quyền.",
     },
     {
       term: "Bước nhập của người dùng",
@@ -104,11 +104,11 @@ const CONCEPTS_BUILD_FLOW = {
 };
 
 const CONCEPTS_APPS = {
-  intro: "App là ứng dụng web nhỏ do AI viết từ mô tả của bạn — có giao diện, nút bấm, nơi lưu dữ liệu.",
+  intro: "App là ứng dụng web nhỏ do AI viết từ mô tả của người dùng, có giao diện, nút bấm, nơi lưu dữ liệu.",
   cards: [
     {
       term: "App là gì?",
-      what: "Ứng dụng web tương tác được tạo bằng cách **mô tả bằng lời**: AI viết mã và hiện bản xem trước; bạn chỉnh tiếp bằng chat.",
+      what: "Ứng dụng web tương tác được tạo bằng cách **mô tả bằng lời**: AI viết mã và hiện bản xem trước; người dùng chỉnh tiếp bằng chat.",
       use: "Công cụ nhỏ cho nhóm: checklist, form ghi nhận, bảng theo dõi yêu cầu.",
       example: "App “Checklist hồ sơ vay tiêu dùng”: nhập mã hồ sơ, tick các giấy tờ đã đủ.",
     },
@@ -136,7 +136,7 @@ const CONCEPTS_APPS = {
 };
 
 const CONCEPTS_AUTOMATE = {
-  intro: "Automations (Quick Automate) dành cho quy trình lớn, chạy tập trung cho cả đơn vị — khác với Flow là công cụ năng suất cá nhân, nhóm.",
+  intro: "Automations (Quick Automate) dành cho quy trình lớn, chạy tập trung cho cả đơn vị, khác với Flow là công cụ năng suất cá nhân, nhóm.",
   cards: [
     {
       term: "Automation là gì?",
@@ -187,7 +187,7 @@ module.exports = [
     searchKeywords: ["flow", "flows", "chạy flow", "pre-built", "flow library", "5-why", "start"],
     capture: { flow: "q15-1-chay-flow", ...CAPTURED },
     objectives: ["Chạy flow mẫu với đầu vào của mình.", "Đọc, kiểm tra và tải kết quả."],
-    prerequisites: ["Flow mẫu (Pre-built) hoặc flow được chia sẻ cho bạn.", "Đầu vào chỉ chứa dữ liệu được phép (ví dụ dùng tình huống minh hoạ)."],
+    prerequisites: ["Flow mẫu (Pre-built) hoặc flow được chia sẻ cho người dùng.", "Đầu vào chỉ chứa dữ liệu được phép (ví dụ dùng tình huống minh hoạ)."],
     concepts: CONCEPTS_RUN_FLOW,
     walkthroughs: [
       {
@@ -200,7 +200,7 @@ module.exports = [
           { text: "Bấm **Start**. Flow chạy lần lượt từng bước.", figure: fig("15-1", 4, "Nút Start được khoanh đỏ", "Start") },
           { text: "Khi xong, mỗi bước có dấu ✓ (Root Cause Analysis, Implementation Roadmap); khung bên phải tóm tắt. **Download** để tải kết quả, **Start a new run** để chạy lại.", figure: fig("15-1", 5, "Kết quả flow với phân tích 5-Why và kế hoạch hành động", "Kết quả flow") },
         ],
-        verify: "Các bước đều có dấu ✓ và bạn đã đọc, kiểm tra nội dung trước khi dùng.",
+        verify: "Các bước đều có dấu ✓ và người dùng đã đọc, kiểm tra nội dung trước khi dùng.",
       },
     ],
     troubleshooting: [
@@ -247,11 +247,11 @@ module.exports = [
         title: "Chạy thử và chia sẻ",
         intro: "Chạy thử với tài liệu minh hoạ trước khi chia sẻ.",
         steps: [
-          { text: "Chuyển sang **Run mode** (sau khi Publish, flow có nhãn **Published**): bước đầu chờ bạn tải tệp.", figure: fig("15-2", 7, "Nút Run mode", "Run mode") },
+          { text: "Chuyển sang **Run mode** (sau khi Publish, flow có nhãn **Published**): bước đầu chờ người dùng tải tệp.", figure: fig("15-2", 7, "Nút Run mode", "Run mode") },
           { text: "Ở bước tải tệp, bấm **browse for files** chọn văn bản (Word .docx hoặc PDF).", figure: fig("15-2", 8, "Ô tải tệp của bước đầu", "Tải tệp") },
           { text: "Bấm **Start**.", figure: fig("15-2", 9, "Nút Start sau khi tải tệp", "Start") },
           { text: "Đọc kết quả từng bước (ví dụ: tóm tắt Pháp lệnh Ngoại hối và các điểm cần lưu ý kèm số điều, khoản); đối chiếu với văn bản gốc. **Download** để tải, **Start a new run** để chạy lại.", figure: fig("15-2", 10, "Kết quả chạy thử flow với tóm tắt và điểm cần lưu ý", "Kết quả chạy thử") },
-          { text: "Bấm **Share**: hộp thoại **Share your flow** — ô tìm người nhận, mức quyền **Viewer** (chạy flow), **Shared with**, **Share with all** (mọi người trong account), **Copy link**.", figure: fig("15-2", 11, "Hộp thoại Share your flow", "Share") },
+          { text: "Bấm **Share**: hộp thoại **Share your flow**, ô tìm người nhận, mức quyền **Viewer** (chạy flow), **Shared with**, **Share with all** (mọi người trong account), **Copy link**.", figure: fig("15-2", 11, "Hộp thoại Share your flow", "Share") },
           { text: "Gõ tên hoặc username người nhận rồi chọn trong gợi ý, bấm **Share**. Nếu ô báo **No options** (không tìm thấy người nhận), liên hệ Khối CNTT; không chia sẻ cho người khác thay thế.", figure: fig("15-2", 12, "Ô tìm người nhận trong hộp thoại Share của flow báo No options", "Tìm người nhận") },
         ],
         verify: "Kết quả chạy thử đúng; người nhận đúng, quyền Viewer; không bật Share with all nếu chưa được duyệt.",
@@ -263,7 +263,7 @@ module.exports = [
       { symptom: "Người nhận chạy được flow nhưng kết quả khác", cause: "Đầu vào khác hoặc flow đã sửa sau khi chia sẻ", action: "Publish lại sau mỗi lần sửa và ghi chú thay đổi." },
     ],
     faqs: [
-      ["Sửa flow xong người được chia sẻ có thấy ngay không?", "Có, sau khi bạn Publish thay đổi."],
+      ["Sửa flow xong người được chia sẻ có thấy ngay không?", "Có, sau khi người dùng Publish thay đổi."],
       ["Viewer làm được gì?", "Chạy flow, chỉ thấy bản đã Publish; không sửa các bước. Người cần sửa cùng phải được cấp Co-owner."],
       ["Share with all có nên bật không?", "Không, trừ khi flow đã được duyệt dùng chung toàn account."],
     ],
@@ -279,12 +279,12 @@ module.exports = [
     slug: "chapter-15-3-tao-app.html",
     navTitle: "Tạo app",
     title: "Tạo app từ mô tả",
-    summary: "App là ứng dụng web nhỏ do AI viết từ mô tả của bạn. Mô tả ý tưởng, xem trước và chỉnh bằng chat, rồi Publish/Share. App là bản mẫu, không mặc nhiên là hệ thống chính thức.",
+    summary: "App là ứng dụng web nhỏ do AI viết từ mô tả của người dùng. Mô tả ý tưởng, xem trước và chỉnh bằng chat, rồi Publish/Share. App là bản mẫu, không mặc nhiên là hệ thống chính thức.",
     statusText: "Apps chỉ dành cho một số user được cấp quyền.",
     searchKeywords: ["apps", "app", "tạo app", "ứng dụng"],
     capture: { flow: "q15-3-tao-app, q15-3-app-ket-qua", ...CAPTURED },
     objectives: ["Tạo bản mẫu app từ mô tả.", "Biết giới hạn khi dùng và chia sẻ app."],
-    prerequisites: ["Bạn được cấp quyền Apps.", "Chỉ dùng dữ liệu minh hoạ khi thử."],
+    prerequisites: ["Người dùng được cấp quyền Apps.", "Chỉ dùng dữ liệu minh hoạ khi thử."],
     concepts: CONCEPTS_APPS,
     walkthroughs: [
       {
@@ -292,7 +292,7 @@ module.exports = [
         intro: "Ví dụ: checklist hồ sơ vay tiêu dùng (dữ liệu minh hoạ).",
         steps: [
           { text: "Mở **Apps**: mô tả ý tưởng hoặc chọn ví dụ; các tab **Recent**, **Library**, **My apps**.", figure: fig("15-3", 1, "Trang Apps với ô mô tả và ví dụ", "Trang Apps") },
-          { text: "Mô tả app: mục đích, dữ liệu nhập, kết quả hiển thị, ngôn ngữ giao diện; bấm gửi. Quick dựng app trong vài phút — giữ trang mở đến khi xong.", figure: fig("15-3", 2, "Ô mô tả app đã nhập yêu cầu tiếng Việt, nút gửi", "Mô tả app") },
+          { text: "Mô tả app: mục đích, dữ liệu nhập, kết quả hiển thị, ngôn ngữ giao diện; bấm gửi. Quick dựng app trong vài phút, giữ trang mở đến khi xong.", figure: fig("15-3", 2, "Ô mô tả app đã nhập yêu cầu tiếng Việt, nút gửi", "Mô tả app") },
           { text: "App đã tạo nằm trong **Recent / My apps** kèm ảnh xem trước; nhãn **Private** = chưa chia sẻ. Bấm vào app để mở.", figure: fig("15-3", 3, "Thẻ app Checklist Hồ Sơ Vay Tiêu Dùng trong danh sách", "App trong danh sách") },
           { text: "Bản xem trước bên trái; khung chat **Ask Apps to make changes** bên phải để yêu cầu chỉnh sửa; **Version**, **Publish**, **Share** ở phía trên.", figure: fig("15-3", 4, "App checklist hồ sơ vay với ô mã hồ sơ và nút Tra cứu", "App vừa tạo") },
         ],
@@ -325,7 +325,7 @@ module.exports = [
     searchKeywords: ["automations", "automation", "tự động hoá", "automate", "start building"],
     capture: { flow: "q15-4-automations (chỉ tổng quan)", ...CAPTURED },
     objectives: ["Biết Automations làm gì và khác Flow thế nào.", "Biết điều kiện trước khi xây automation."],
-    prerequisites: ["Bạn được cấp quyền Automations.", "Quy trình có người chịu trách nhiệm, đánh giá rủi ro, dữ liệu kiểm thử và phê duyệt của Khối CNTT, ATTT."],
+    prerequisites: ["Người dùng được cấp quyền Automations.", "Quy trình có người chịu trách nhiệm, đánh giá rủi ro, dữ liệu kiểm thử và phê duyệt của Khối CNTT, ATTT."],
     concepts: CONCEPTS_AUTOMATE,
     walkthroughs: [
       {
@@ -333,9 +333,9 @@ module.exports = [
         intro: "Tài liệu này chỉ giới thiệu; không hướng dẫn tạo và triển khai automation.",
         steps: [
           { text: "Mở **More → Automations**: tạo automation bằng AI (mô tả hoặc tải tài liệu quy trình), AI agent thao tác ứng dụng, triển khai và theo dõi tập trung.", figure: fig("15-4", 1, "Trang Automations với giới thiệu tính năng", "Trang Automations") },
-          { text: "Danh sách **Projects / Groups**, **Triggers**, **Analytics** và nút **Start building** — chỉ dùng khi đã được phê duyệt.", figure: fig("15-4", 2, "Nút Start building và danh sách Projects", "Bắt đầu xây automation") },
+          { text: "Danh sách **Projects / Groups**, **Triggers**, **Analytics** và nút **Start building**, chỉ dùng khi đã được phê duyệt.", figure: fig("15-4", 2, "Nút Start building và danh sách Projects", "Bắt đầu xây automation") },
         ],
-        verify: "Bạn đã có phê duyệt trước khi bấm Start building.",
+        verify: "Người dùng đã có phê duyệt trước khi bấm Start building.",
       },
     ],
     troubleshooting: [{ symptom: "Không thấy Automations trong More", cause: "Chưa được cấp quyền", action: "Liên hệ Khối CNTT." }],

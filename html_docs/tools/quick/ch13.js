@@ -4,7 +4,7 @@
 const { DOCS, task, fig } = require("./common");
 
 const CAPTURED = { capturedAt: "2026-11-19" };
-const DEMO_NOTE = "Ảnh minh hoạ dùng tệp dữ liệu giả lập (chi nhánh, giao dịch, hồ sơ vay) — không phải số liệu thật của NAB.";
+const DEMO_NOTE = "Ảnh minh hoạ dùng tệp dữ liệu giả lập (chi nhánh, giao dịch, hồ sơ vay), không phải số liệu thật của NAB.";
 
 const exportControls = [
   "Tệp xuất (CSV, PDF) là bản sao dữ liệu mới: lưu vào kho NAB được phép, gắn nhãn phân loại, không gửi email cá nhân.",
@@ -23,7 +23,7 @@ const DATA_CHAIN = [
 ];
 
 const CONCEPTS_DASHBOARD = {
-  intro: "Dashboard là đầu cuối của chuỗi dữ liệu trong Amazon Quick. Biết dashboard được tạo ra thế nào giúp bạn hiểu mình đang xem số liệu gì và được làm gì với nó.",
+  intro: "Dashboard là đầu cuối của chuỗi dữ liệu trong Amazon Quick. Biết dashboard được tạo ra thế nào giúp người dùng hiểu rõ đang xem số liệu gì và được thao tác gì với số liệu đó.",
   chain: DATA_CHAIN,
   cards: [
     {
@@ -39,7 +39,7 @@ const CONCEPTS_DASHBOARD = {
     },
     {
       term: "Bộ lọc khi xem",
-      what: "Bạn có thể lọc, sắp xếp để xem phần dữ liệu cần thiết. Thay đổi của người xem **không được lưu** và không ảnh hưởng người khác.",
+      what: "Người dùng có thể lọc, sắp xếp để xem phần dữ liệu cần thiết. Thay đổi của người xem **không được lưu** và không ảnh hưởng người khác.",
       use: "Xem riêng một vùng, một kỳ mà không làm hỏng dashboard.",
     },
     {
@@ -71,7 +71,7 @@ const CONCEPTS_DASHBOARD = {
 };
 
 const CONCEPTS_ASK_DATA = {
-  intro: "Ngoài dashboard, bạn có thể hỏi thẳng trên **dataset** — bộ dữ liệu gốc mà dashboard dùng.",
+  intro: "Ngoài dashboard, người dùng có thể hỏi trực tiếp trên **dataset**, bộ dữ liệu gốc mà dashboard dùng.",
   cards: [
     {
       term: "Dataset",
@@ -81,7 +81,7 @@ const CONCEPTS_ASK_DATA = {
     },
     {
       term: "Hỏi dataset hay hỏi dashboard?",
-      what: "Hỏi dashboard: phạm vi là các dataset của dashboard đó, trong ngữ cảnh báo cáo tác giả đã dựng. Hỏi dataset: bạn chọn đúng một bộ dữ liệu làm phạm vi, hợp với câu hỏi chi tiết theo cột cụ thể.",
+      what: "Hỏi dashboard: phạm vi là các dataset của dashboard đó, trong ngữ cảnh báo cáo tác giả đã dựng. Hỏi dataset: người dùng chọn đúng một bộ dữ liệu làm phạm vi, phù hợp với câu hỏi chi tiết theo cột cụ thể.",
       use: "Câu hỏi bám báo cáo → hỏi dashboard (13.1). Câu hỏi chi tiết theo cột, theo kỳ → hỏi dataset.",
     },
     {
@@ -95,7 +95,7 @@ const CONCEPTS_ASK_DATA = {
       use: "Hỏi bằng thuật ngữ nghiệp vụ (ví dụ “dư nợ”, “huy động”) trên nhiều bảng cùng lúc.",
     },
   ],
-  callout: { tone: "info", text: "Chat chỉ trả lời trong phạm vi dữ liệu bạn có quyền. Hai người hỏi cùng câu có thể nhận số khác nhau nếu phân quyền dữ liệu (RLS/CLS) khác nhau." },
+  callout: { tone: "info", text: "Chat chỉ trả lời trong phạm vi dữ liệu người dùng có quyền. Hai người hỏi cùng câu có thể nhận số khác nhau nếu phân quyền dữ liệu (RLS/CLS) khác nhau." },
 };
 
 const CONCEPTS_SCENARIOS = {
@@ -103,7 +103,7 @@ const CONCEPTS_SCENARIOS = {
   cards: [
     {
       term: "Scenario",
-      what: "Không gian phân tích: bạn mô tả vấn đề nghiệp vụ bằng lời, thêm dữ liệu (từ dashboard, tệp tải lên hoặc để Quick tìm dữ liệu phù hợp). AI chia việc thành các bước, trả về nhận định, biểu đồ và gợi ý bước phân tích tiếp theo.",
+      what: "Không gian phân tích: người dùng mô tả vấn đề nghiệp vụ bằng lời, thêm dữ liệu (từ dashboard, tệp tải lên hoặc để Quick tìm dữ liệu phù hợp). AI chia việc thành các bước, trả về nhận định, biểu đồ và gợi ý bước phân tích tiếp theo.",
       use: "Tìm nguyên nhân biến động, so sánh phương án, ước tính tác động của một giả định.",
       example: "“Nếu chi nhánh có tổng giá trị thấp nhất tăng 5% thì tổng toàn hệ thống tăng bao nhiêu?”",
     },
@@ -146,7 +146,7 @@ const CONCEPTS_DATASET = {
   cards: [
     {
       term: "Nguồn dữ liệu (data source)",
-      what: "Nơi dữ liệu đang nằm và thông tin kết nối tới đó (cơ sở dữ liệu, kho dữ liệu…). Với tệp tải lên (CSV, Excel), Quick không lưu kết nối — chính tệp là nguồn.",
+      what: "Nơi dữ liệu đang nằm và thông tin kết nối tới đó (cơ sở dữ liệu, kho dữ liệu…). Với tệp tải lên (CSV, Excel), Quick không lưu kết nối: chính tệp là nguồn.",
     },
     {
       term: "Dataset là gì?",
@@ -180,7 +180,7 @@ const CONCEPTS_DATASET = {
       rows: [
         ["Định dạng", "CSV/TSV, Excel (.xlsx), JSON"],
         ["Dung lượng", "Tối đa 1 GB mỗi tệp"],
-        ["Mã ký tự", "UTF-8 (không dùng UTF-8 có BOM) — tránh lỗi font tiếng Việt"],
+        ["Mã ký tự", "UTF-8 (không dùng UTF-8 có BOM), tránh lỗi font tiếng Việt"],
         ["Số cột", "Tối đa 2.000 cột mỗi tệp"],
       ],
     },
@@ -199,7 +199,7 @@ const CONCEPTS_ANALYSIS = {
     },
     {
       term: "AutoGraph",
-      what: "Không phải một loại biểu đồ: Quick **tự chọn loại biểu đồ** phù hợp với số trường và kiểu dữ liệu bạn chọn (ví dụ chọn Ngày + Giá trị → biểu đồ đường).",
+      what: "Không phải một loại biểu đồ: Quick **tự chọn loại biểu đồ** phù hợp với số trường và kiểu dữ liệu người dùng chọn (ví dụ chọn Ngày + Giá trị → biểu đồ đường).",
       use: "Dựng nhanh; sau đó đổi loại biểu đồ ở khung Visuals nếu cần.",
     },
     {
@@ -235,7 +235,7 @@ module.exports = [
     searchKeywords: ["dashboard", "xem dashboard", "hỏi dữ liệu", "export", "xuất", "pdf", "csv", "reader"],
     capture: { flow: "q13-1-xem-dashboard (tài khoản Reader)", ...CAPTURED },
     objectives: ["Mở và đọc dashboard được chia sẻ.", "Hỏi nhanh số liệu và biết giới hạn của câu trả lời.", "Xuất dữ liệu đúng quy định."],
-    prerequisites: ["Dashboard đã được chia sẻ cho bạn (quyền Viewer).", DEMO_NOTE],
+    prerequisites: ["Dashboard đã được chia sẻ cho người dùng (quyền Viewer).", DEMO_NOTE],
     concepts: CONCEPTS_DASHBOARD,
     walkthroughs: [
       {
@@ -247,7 +247,7 @@ module.exports = [
           { text: "Nhập câu hỏi về số liệu: nêu chỉ số, chiều phân tích và khoảng thời gian.", figure: fig("13-1", 3, "Câu hỏi về chi nhánh có tổng giá trị giao dịch cao nhất quý 3/2026", "Đặt câu hỏi") },
           { text: "Đọc câu trả lời **cùng phần giải thích giới hạn**. Ví dụ: dashboard không có bộ lọc theo quý nên Quick nói rõ không xác định được riêng quý 3 và đưa số của toàn kỳ — không dùng con số đó như số quý 3.", figure: fig("13-1", 4, "Câu trả lời nêu giới hạn dữ liệu và bảng top chi nhánh toàn kỳ", "Câu trả lời và giới hạn") },
         ],
-        verify: "Bạn đã đối chiếu câu trả lời với biểu đồ trên dashboard và hiểu phạm vi thời gian của con số.",
+        verify: "Người dùng đã đối chiếu câu trả lời với biểu đồ trên dashboard và hiểu phạm vi thời gian của con số.",
       },
       {
         title: "Menu biểu đồ và xuất dữ liệu",
@@ -283,12 +283,12 @@ module.exports = [
     slug: "chapter-13-2-hoi-dap-du-lieu.html",
     navTitle: "Hỏi đáp với dữ liệu",
     title: "Hỏi đáp với dữ liệu (dataset)",
-    summary: "Chat trực tiếp với dataset bạn có quyền: Quick trả lời bằng bảng và nhận xét nhanh. User Reader chỉ thấy dataset được chia sẻ.",
-    statusText: "Hỏi đáp với dataset dùng được khi bạn có quyền trên dataset. User Reader: chỉ xem dữ liệu được chia sẻ, không tạo dataset.",
+    summary: "Chat trực tiếp với dataset người dùng có quyền: Quick trả lời bằng bảng và nhận xét nhanh. User Reader chỉ thấy dataset được chia sẻ.",
+    statusText: "Hỏi đáp với dataset dùng được khi người dùng có quyền trên dataset. User Reader: chỉ xem dữ liệu được chia sẻ, không tạo dataset.",
     searchKeywords: ["data", "dataset", "chat with datasets", "hỏi dữ liệu", "topics", "reader"],
     capture: { flow: "q13-2-hoi-dap-du-lieu, q13-reader-view", ...CAPTURED },
     objectives: ["Hỏi số liệu trực tiếp trên dataset.", "Kiểm chứng câu trả lời trước khi dùng."],
-    prerequisites: ["Bạn có quyền trên dataset (do bạn tạo hoặc được chia sẻ).", DEMO_NOTE],
+    prerequisites: ["Người dùng có quyền trên dataset (do người dùng tạo hoặc được chia sẻ).", DEMO_NOTE],
     concepts: CONCEPTS_ASK_DATA,
     walkthroughs: [
       {
@@ -317,7 +317,7 @@ module.exports = [
     ],
     faqs: [
       ["User Reader có tạo dataset được không?", "Không. Reader chỉ xem dữ liệu được chia sẻ."],
-      ["Hỏi dataset khác hỏi dashboard thế nào?", "Hỏi dashboard: phạm vi là các dataset của dashboard, trong ngữ cảnh báo cáo. Hỏi dataset: bạn chọn đúng một bộ dữ liệu làm phạm vi, hợp với câu hỏi chi tiết theo cột, theo kỳ."],
+      ["Hỏi dataset khác hỏi dashboard thế nào?", "Hỏi dashboard: phạm vi là các dataset của dashboard, trong ngữ cảnh báo cáo. Hỏi dataset: người dùng chọn đúng một bộ dữ liệu làm phạm vi, phù hợp với câu hỏi chi tiết theo cột, theo kỳ."],
       ["Có dùng câu trả lời để báo cáo được không?", "Chỉ sau khi đối chiếu định nghĩa KPI và số liệu đối soát."],
     ],
     controls: ["Kiểm chứng con số với dashboard hoặc nguồn gốc trước khi dùng.", ...exportControls],
@@ -337,7 +337,7 @@ module.exports = [
     searchKeywords: ["scenarios", "scenario", "what-if", "giả định", "phân tích", "thread", "snapshot"],
     capture: { flow: "q13-3-scenarios, q13-3-scenarios-ket-qua", ...CAPTURED },
     objectives: ["Mở Scenario từ dashboard.", "Đặt vấn đề, chọn hướng phân tích và kiểm tra từng bước tính."],
-    prerequisites: ["Bạn được cấp quyền Scenarios.", DEMO_NOTE],
+    prerequisites: ["Người dùng được cấp quyền Scenarios.", DEMO_NOTE],
     concepts: CONCEPTS_SCENARIOS,
     walkthroughs: [
       {
@@ -352,7 +352,7 @@ module.exports = [
           { text: "Ví dụ chọn gợi ý what-if: nếu chi nhánh có tổng giá trị thấp nhất tăng 5% thì tổng giá trị tăng bao nhiêu.", figure: fig("13-3", 6, "Gợi ý what-if được khoanh đỏ", "Gợi ý what-if") },
           { text: "Kết quả trình bày theo bước (Step 1, Step 2…), có bảng số liệu và kết luận. Kiểm tra từng bước tính trước khi dùng.", figure: fig("13-3", 7, "Kết quả scenario với bảng tổng giá trị theo chi nhánh và phần tăng 5%", "Kết quả từng bước") },
         ],
-        verify: "Bạn đã kiểm tra dữ liệu đầu vào, giả định và phép tính ở từng bước.",
+        verify: "Người dùng đã kiểm tra dữ liệu đầu vào, giả định và phép tính ở từng bước.",
       },
     ],
     troubleshooting: [
@@ -380,7 +380,7 @@ module.exports = [
     searchKeywords: ["dataset", "create dataset", "upload file", "csv", "excel", "spice", "data source", "nguồn dữ liệu", "update file", "làm mới", "refresh"],
     capture: { flow: "q13-5-tao-dataset", ...CAPTURED },
     objectives: ["Tạo dataset từ tệp được phép.", "Kiểm tra dữ liệu trước khi dùng."],
-    prerequisites: ["Bạn được cấp quyền tạo dataset.", "Tệp đã được chủ sở hữu dữ liệu đồng ý; không tải dữ liệu thật ngoài phạm vi.", DEMO_NOTE],
+    prerequisites: ["Người dùng được cấp quyền tạo dataset.", "Tệp đã được chủ sở hữu dữ liệu đồng ý; không tải dữ liệu thật ngoài phạm vi.", DEMO_NOTE],
     concepts: CONCEPTS_DATASET,
     walkthroughs: [
       {
@@ -402,7 +402,7 @@ module.exports = [
     faqs: [
       ["SPICE là gì?", "Bộ máy tính toán trong bộ nhớ của Quick. Dữ liệu nạp vào SPICE là bản sao để truy vấn nhanh, dung lượng dùng chung cả tài khoản; cần quản lý như dữ liệu gốc."],
       ["Có số liệu kỳ mới thì cập nhật thế nào?", "Dùng Update file với tệp có cùng các cột, cùng thứ tự như tệp cũ. Dataset từ tệp tải lên không tự làm mới."],
-      ["Ai được xem dataset tôi tạo?", "Chỉ bạn, cho đến khi bạn chia sẻ dataset (quyền User hoặc Owner). Lưu ý: người xem dashboard dựng từ dataset vẫn xem được dữ liệu dùng trong dashboard đó."],
+      ["Ai được xem dataset tôi tạo?", "Chỉ người tạo, cho đến khi người tạo chia sẻ dataset (quyền User hoặc Owner). Lưu ý: người xem dashboard dựng từ dataset vẫn xem được dữ liệu dùng trong dashboard đó."],
     ],
     controls: ["Ghi nguồn, kỳ dữ liệu và chủ sở hữu của tệp tải lên.", "Dọn dataset thử nghiệm khi không còn dùng.", ...exportControls],
     sources: [DOCS.dataSources, DOCS.prepareData, DOCS.spice, DOCS.refresh, DOCS.datasetSharing],
@@ -421,7 +421,7 @@ module.exports = [
     searchKeywords: ["analysis", "analyses", "dashboard", "publish", "autograph", "biểu đồ", "chia sẻ dashboard", "viewer"],
     capture: { flow: "q13-6-dung-bieu-do, q13-6-analysis-dashboard, q13-6-chia-se-dashboard", ...CAPTURED },
     objectives: ["Dựng biểu đồ từ dataset.", "Xuất bản dashboard với tuỳ chọn phù hợp.", "Chia sẻ dashboard đúng người, quyền Viewer."],
-    prerequisites: ["Bạn được cấp quyền tạo analysis/dashboard.", "Định nghĩa chỉ số đã được nghiệp vụ duyệt.", DEMO_NOTE],
+    prerequisites: ["Người dùng được cấp quyền tạo analysis/dashboard.", "Định nghĩa chỉ số đã được nghiệp vụ duyệt.", DEMO_NOTE],
     concepts: CONCEPTS_ANALYSIS,
     walkthroughs: [
       {
@@ -466,7 +466,7 @@ module.exports = [
     ],
     faqs: [
       ["Sửa analysis thì dashboard có tự đổi không?", "Không. Phải Publish lại và chọn Replace existing dashboard."],
-      ["Chia sẻ dashboard có chia sẻ dataset không?", "Không cấp quyền User/Owner trên dataset (nút Share datasets là thao tác riêng). Nhưng người xem dashboard xem được dữ liệu dùng trong dashboard, và nếu bật hỏi đáp thì có thể hỏi trên mọi dòng, cột của dataset — chỉ chia sẻ cho người được phép xem dữ liệu đó."],
+      ["Chia sẻ dashboard có chia sẻ dataset không?", "Không cấp quyền User/Owner trên dataset (nút Share datasets là thao tác riêng). Nhưng người xem dashboard xem được dữ liệu dùng trong dashboard, và nếu bật hỏi đáp thì có thể hỏi trên mọi dòng, cột của dataset; chỉ chia sẻ cho người được phép xem dữ liệu đó."],
       ["Có bật Everyone in this account được không?", "Không, trừ khi đã được phê duyệt chia sẻ toàn bộ account."],
     ],
     controls: [

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mỗi người dùng chỉ cần kích hoạt tài khoản một lần, vào lần đăng nhập đầu tiên. Việc kích hoạt gồm 3 phần: nhận mã qua email, đặt mật khẩu mới và đăng ký xác thực 2 lớp (2FA).">
+  <meta name="description" content="Mỗi người dùng chỉ cần kích hoạt tài khoản một lần tại lần đăng nhập đầu tiên. Trước tiên, cần đăng nhập email Nam A Bank đi kèm tài khoản. Sau đó, việc kích hoạt gồm 3 phần: nhận mã qua email, đặt mật khẩu mới và đăng ký xác thực 2 lớp (2FA).">
   <title>11.1. Kích hoạt tài khoản | Hướng dẫn NAB</title>
   <link rel="icon" href="../logo/NAB-logo.png" type="image/png">
   <link rel="stylesheet" href="../assets/css/style.css">
@@ -139,7 +139,7 @@
             </button>
             <ol class="subchapter-nav" id="subnav-11">
           <li>
-            <a href="./chapter-11-1-kich-hoat-tai-khoan.html" data-nav-link data-search="11.1 Kích hoạt tài khoản Kích hoạt tài khoản Amazon Quick kích hoạt lần đầu đăng nhập lần đầu mật khẩu mới verification code mã xác minh mfa 2fa authenticator assign mfa qr google authenticator microsoft authenticator aws sso quên mật khẩu security register device maxed out đăng ký thêm mfa svc username otp mail.namabank link dự phòng" aria-current="page">
+            <a href="./chapter-11-1-kich-hoat-tai-khoan.html" data-nav-link data-search="11.1 Kích hoạt tài khoản Kích hoạt tài khoản Amazon Quick kích hoạt lần đầu đăng nhập lần đầu mật khẩu mới verification code mã xác minh mfa 2fa authenticator assign mfa qr google authenticator microsoft authenticator aws sso quên mật khẩu security register device maxed out đăng ký thêm mfa svc username otp mail.namabank link dự phòng đăng nhập email zimbra đổi mật khẩu mật khẩu mặc định changepass pc care trưởng đơn vị" aria-current="page">
               <span class="nav-num">11.1</span>
               <span class="nav-label"><span>Kích hoạt tài khoản</span></span>
             </a>
@@ -403,7 +403,7 @@
           <div class="chapter-header-accent" aria-hidden="true"></div>
           <p class="eyebrow">Amazon Quick · Đang sử dụng tại NAB</p>
           <h1>Kích hoạt tài khoản</h1>
-          <p class="lead">Mỗi người dùng chỉ cần kích hoạt tài khoản <strong>một lần</strong>, vào lần đăng nhập đầu tiên. Việc kích hoạt gồm 3 phần: nhận mã qua email, đặt mật khẩu mới và đăng ký xác thực 2 lớp (2FA).</p>
+          <p class="lead">Mỗi người dùng chỉ cần kích hoạt tài khoản <strong>một lần</strong> tại lần đăng nhập đầu tiên. Trước tiên, cần đăng nhập email Nam A Bank đi kèm tài khoản. Sau đó, việc kích hoạt gồm 3 phần: nhận mã qua email, đặt mật khẩu mới và đăng ký xác thực 2 lớp (2FA).</p>
         </header>
 
         <div class="status-notice">
@@ -417,11 +417,11 @@
   </nav></div>
         <section id="muc-tieu">
           <h2>Mục tiêu</h2>
-          <ul class="check-list"><li>Nhận mã xác minh qua email và đặt mật khẩu mới.</li><li>Đăng ký xác thực 2 lớp (2FA) bằng ứng dụng xác thực và bấm <strong>Assign MFA</strong> để gắn vào tài khoản.</li></ul>
+          <ul class="check-list"><li>Đăng nhập email Nam A Bank đi kèm tài khoản (đổi mật khẩu mặc định nếu cần).</li><li>Nhận mã xác minh qua email và đặt mật khẩu mới.</li><li>Đăng ký xác thực 2 lớp (2FA) bằng ứng dụng xác thực và bấm <strong>Assign MFA</strong> để gắn vào tài khoản.</li></ul>
         </section>
         <section id="dieu-kien">
           <h2>Điều kiện và quyền tại NAB</h2>
-          <ul class="check-list"><li><strong>Username</strong> do quản trị viên cấp. Tài khoản cấp theo đơn vị có dạng <code>svc.&lt;mã đơn vị&gt;.awsr&lt;số&gt;</code>, ví dụ <code>svc.999.awsr1</code>. Cách tách username xem bảng <strong>Cách đọc thông tin tài khoản</strong> bên dưới.</li><li><strong>Email đi kèm tài khoản</strong>, để nhận mã xác minh (OTP). Tài khoản cấp theo đơn vị dùng email là username thêm đuôi <code>@namabank.com.vn</code>, ví dụ <code>svc.999.awsr1@namabank.com.vn</code>. Bạn đăng nhập email này tại <a href="https://mail.namabank.com.vn/" target="_blank" rel="noopener noreferrer">https://mail.namabank.com.vn/</a> để nhận mã OTP kích hoạt tài khoản. Tài khoản cấp riêng cho cá nhân thì dùng email công việc đã đăng ký.</li><li><strong>Điện thoại đã cài một trong hai ứng dụng xác thực</strong>: Google Authenticator hoặc Microsoft Authenticator.</li><li><strong>Đường dẫn đăng nhập (portal URL)</strong> của tài khoản Live: <a href="https://nab-opba-ai.awsapps.com/start" target="_blank" rel="noopener noreferrer">https://nab-opba-ai.awsapps.com/start</a><br>Nếu link này báo lỗi hoặc không mở được, sử dụng link dự phòng: <a href="https://ssoins-7223f5880341d54d.portal.us-east-1.app.aws" target="_blank" rel="noopener noreferrer">https://ssoins-7223f5880341d54d.portal.us-east-1.app.aws</a></li></ul>
+          <ul class="check-list"><li><strong>Thông tin đăng nhập email và tài khoản.</strong> Đối với tài khoản cấp theo đơn vị, thông tin email và tài khoản sử dụng Amazon Quick đã được bàn giao cho <strong>trưởng đơn vị</strong> qua email có tiêu đề <strong>&quot;Thông tin Email và tài khoản sử dụng công cụ AI Amazon Quick&quot;</strong>. Liên hệ trưởng đơn vị để nhận thông tin đăng nhập.</li><li><strong>Username</strong> do quản trị viên cấp. Tài khoản cấp theo đơn vị có dạng <code>svc.&lt;mã đơn vị&gt;.awsr&lt;số&gt;</code>, ví dụ <code>svc.999.awsr1</code>. Cách tách username xem bảng <strong>Cách đọc thông tin tài khoản</strong> bên dưới.</li><li><strong>Email đi kèm tài khoản</strong>, để nhận mã xác minh (OTP). Tài khoản cấp theo đơn vị dùng email là username thêm đuôi <code>@namabank.com.vn</code>, ví dụ <code>svc.999.awsr1@namabank.com.vn</code>. Đăng nhập email này tại <a href="https://mail.namabank.com.vn/" target="_blank" rel="noopener noreferrer">https://mail.namabank.com.vn/</a> để nhận mã OTP kích hoạt tài khoản. Tài khoản cấp riêng cho cá nhân thì dùng email công việc đã đăng ký.</li><li><strong>Điện thoại đã cài một trong hai ứng dụng xác thực</strong>: Google Authenticator hoặc Microsoft Authenticator.</li><li><strong>Đường dẫn đăng nhập (portal URL)</strong> của tài khoản Live: <a href="https://nab-opba-ai.awsapps.com/start" target="_blank" rel="noopener noreferrer">https://nab-opba-ai.awsapps.com/start</a><br>Nếu link này báo lỗi hoặc không mở được, sử dụng link dự phòng: <a href="https://ssoins-7223f5880341d54d.portal.us-east-1.app.aws" target="_blank" rel="noopener noreferrer">https://ssoins-7223f5880341d54d.portal.us-east-1.app.aws</a></li></ul>
         </section>
         <section id="thong-tin">
           <h2>Thông tin cần dùng</h2>
@@ -440,6 +440,11 @@
       <a class="info-link" href="https://mail.namabank.com.vn/" target="_blank" rel="noopener">https://mail.namabank.com.vn/</a>
       <button type="button" class="copy-btn" data-copy="https://mail.namabank.com.vn/">Sao chép</button>
 
+    </div><div class="info-card">
+      <span class="info-label">Link đổi mật khẩu email (khi đang sử dụng mật khẩu mặc định)</span>
+      <a class="info-link" href="https://changepass.namabank.com.vn/RDWeb/Pages/en-US/password.aspx" target="_blank" rel="noopener">https://changepass.namabank.com.vn/RDWeb/Pages/en-US/password.aspx</a>
+      <button type="button" class="copy-btn" data-copy="https://changepass.namabank.com.vn/RDWeb/Pages/en-US/password.aspx">Sao chép</button>
+
     </div></div><div class="table-wrap">
     <table class="content-table">
       <caption>Cách đọc thông tin tài khoản cấp theo đơn vị</caption>
@@ -451,7 +456,25 @@
         <section id="cac-buoc">
           <h2>Các bước thực hiện</h2>
           <article class="walkthrough">
-        <header class="walkthrough-head"><h3>Bước 1: Truy cập portal và nhập username</h3></header>
+        <header class="walkthrough-head"><h3>Bước 1: Đăng nhập email Nam A Bank</h3><p>Thực hiện bước này <strong>trước</strong> khi kích hoạt vì mã xác minh ở Bước 3 sẽ được gửi về email này. Đối với tài khoản cấp theo đơn vị, thông tin email và tài khoản sử dụng Amazon Quick đã được bàn giao cho <strong>trưởng đơn vị</strong> qua email có tiêu đề <strong>&quot;Thông tin Email và tài khoản sử dụng công cụ AI Amazon Quick&quot;</strong>. Liên hệ trưởng đơn vị để nhận thông tin đăng nhập.</p></header>
+        <div class="walkthrough-body">
+          <ol class="steps steps-figured"><li>Truy cập <a href="https://mail.namabank.com.vn/" target="_blank" rel="noopener noreferrer">https://mail.namabank.com.vn/</a> và đăng nhập bằng email, mật khẩu được cấp.</li><li><strong>Nếu đang sử dụng mật khẩu mặc định</strong>, đổi mật khẩu trước tại <a href="https://changepass.namabank.com.vn/RDWeb/Pages/en-US/password.aspx" target="_blank" rel="noopener noreferrer">https://changepass.namabank.com.vn/RDWeb/Pages/en-US/password.aspx</a>, sau đó quay lại <a href="https://mail.namabank.com.vn/" target="_blank" rel="noopener noreferrer">https://mail.namabank.com.vn/</a> để đăng nhập bằng mật khẩu mới.</li><li class="step-item">
+        <div class="step-text"><strong>Nếu hệ thống báo sai username hoặc mật khẩu</strong> (như hình dưới), nhiều khả năng email vẫn đang sử dụng mật khẩu mặc định; đổi mật khẩu tại link ở bước trên rồi đăng nhập lại.</div>
+
+
+
+        <figure class="doc-figure">
+    <button class="doc-figure-trigger" type="button" data-image-zoom aria-label="Mở rộng: Trang đăng nhập email báo The username or password is incorrect">
+      <img src="../assets/images/screenshots/amazon-quick/11-1/11-1-00-email-sai-mat-khau.png" alt="Trang đăng nhập email báo The username or password is incorrect" loading="lazy" decoding="async">
+    </button>
+    <figcaption>Trang đăng nhập email báo The username or password is incorrect</figcaption>
+  </figure>
+        <div class="callout info step-note"><p>Nếu đã đổi mật khẩu nhưng vẫn báo sai, liên hệ <strong>IT PC Care</strong> để được hỗ trợ.</p></div>
+      </li></ol>
+          <div class="verify-box"><strong>Kết quả cần kiểm chứng:</strong> Đăng nhập thành công vào hộp thư email. Giữ tab này mở để lấy mã xác minh ở Bước 3.</div>
+        </div>
+      </article><article class="walkthrough">
+        <header class="walkthrough-head"><h3>Bước 2: Truy cập portal và nhập username</h3></header>
         <div class="walkthrough-body">
           <ol class="steps steps-figured"><li>Mở trình duyệt, vào đường dẫn portal: <a href="https://nab-opba-ai.awsapps.com/start" target="_blank" rel="noopener noreferrer">https://nab-opba-ai.awsapps.com/start</a><br>Nếu link này báo lỗi hoặc không mở được, sử dụng link dự phòng: <a href="https://ssoins-7223f5880341d54d.portal.us-east-1.app.aws" target="_blank" rel="noopener noreferrer">https://ssoins-7223f5880341d54d.portal.us-east-1.app.aws</a></li><li>Tại màn hình <strong>Sign in</strong>, nhập <strong>Username</strong> được cấp vào ô Username. Chỉ nhập phần username (ví dụ <code>svc.999.awsr1</code>), không nhập tên đơn vị hay đuôi <code>@namabank.com.vn</code>.</li><li class="step-item">
         <div class="step-text">Bấm <strong>Next</strong>.</div>
@@ -469,7 +492,7 @@
 
         </div>
       </article><article class="walkthrough">
-        <header class="walkthrough-head"><h3>Bước 2: Nhập mã xác minh gửi về email</h3><p>Sau khi bạn bấm Next, AWS gửi một email có tiêu đề <strong>Verify your identity</strong> đến <strong>email đi kèm tài khoản</strong>. Với tài khoản cấp theo đơn vị, đăng nhập <code>&lt;username&gt;@namabank.com.vn</code> tại <a href="https://mail.namabank.com.vn/" target="_blank" rel="noopener noreferrer">https://mail.namabank.com.vn/</a> để mở thư.</p></header>
+        <header class="walkthrough-head"><h3>Bước 3: Nhập mã xác minh gửi về email</h3><p>Sau khi bấm Next, AWS gửi một email có tiêu đề <strong>Verify your identity</strong> đến <strong>email đi kèm tài khoản</strong>. Với tài khoản cấp theo đơn vị, đăng nhập <code>&lt;username&gt;@namabank.com.vn</code> tại <a href="https://mail.namabank.com.vn/" target="_blank" rel="noopener noreferrer">https://mail.namabank.com.vn/</a> để mở thư.</p></header>
         <div class="walkthrough-body">
           <ol class="steps steps-figured"><li>Mở email, lấy dãy 6 chữ số ở mục <strong>Verification code</strong>.</li><li class="step-item">
         <div class="step-text">Quay lại trang đăng nhập, nhập mã vào ô xác minh rồi xác nhận.</div>
@@ -482,14 +505,14 @@
     </button>
     <figcaption>Email Verify your identity chứa mã xác minh 6 số (đã che)</figcaption>
   </figure>
-        <p class="step-note">Mã chỉ có hiệu lực trong <strong>10 phút</strong>. Nếu mã quá hạn hoặc không thấy email, hãy kiểm tra thư mục Spam/Junk rồi quay lại Bước 1 để nhận mã mới. Không chia sẻ mã này cho bất kỳ ai.</p>
+        <p class="step-note">Mã chỉ có hiệu lực trong <strong>10 phút</strong>. Nếu mã quá hạn hoặc không thấy email, kiểm tra thư mục Spam/Junk rồi quay lại Bước 2 để nhận mã mới. Không chia sẻ mã này cho bất kỳ ai.</p>
       </li></ol>
 
         </div>
       </article><article class="walkthrough">
-        <header class="walkthrough-head"><h3>Bước 3: Đặt mật khẩu mới</h3><p>Màn hình <strong>New user sign up</strong> hiện ra, username của bạn đã được điền sẵn.</p></header>
+        <header class="walkthrough-head"><h3>Bước 4: Đặt mật khẩu mới</h3><p>Màn hình <strong>New user sign up</strong> hiện ra, username của người dùng đã được điền sẵn.</p></header>
         <div class="walkthrough-body">
-          <ol class="steps steps-figured"><li>Nhập mật khẩu mới vào ô <strong>New password</strong>.</li><li>Nhập lại đúng mật khẩu đó vào ô <strong>Confirm password</strong>. Có thể tích <strong>Show password</strong> để kiểm tra mình đã gõ đúng chưa.</li><li class="step-item">
+          <ol class="steps steps-figured"><li>Nhập mật khẩu mới vào ô <strong>New password</strong>.</li><li>Nhập lại đúng mật khẩu đó vào ô <strong>Confirm password</strong>. Có thể tích <strong>Show password</strong> để kiểm tra xem đã nhập đúng chưa.</li><li class="step-item">
         <div class="step-text">Bấm <strong>Set new password</strong>.</div>
 
 
@@ -500,12 +523,12 @@
     </button>
     <figcaption>Màn hình New user sign up: đặt mật khẩu mới</figcaption>
   </figure>
-        <p class="step-note">Hãy ghi nhớ mật khẩu vừa đặt, vì bạn sẽ dùng nó cho mọi lần đăng nhập sau này.</p>
+        <p class="step-note">Ghi nhớ mật khẩu vừa đặt để sử dụng cho các lần đăng nhập sau.</p>
       </li></ol>
 
         </div>
       </article><article class="walkthrough">
-        <header class="walkthrough-head"><h3>Bước 4: Đăng ký xác thực 2 lớp (2FA)</h3><p>Màn hình <strong>Register an MFA device</strong> yêu cầu chọn loại thiết bị xác thực.</p></header>
+        <header class="walkthrough-head"><h3>Bước 5: Đăng ký xác thực 2 lớp (2FA)</h3><p>Màn hình <strong>Register an MFA device</strong> yêu cầu chọn loại thiết bị xác thực.</p></header>
         <div class="walkthrough-body">
           <ol class="steps steps-figured"><li>Chọn <strong>Authenticator app</strong> (lựa chọn thứ hai, biểu tượng điện thoại).</li><li class="step-item">
         <div class="step-text">Bấm <strong>Next</strong>.</div>
@@ -523,11 +546,11 @@
 
         </div>
       </article><article class="walkthrough">
-        <header class="walkthrough-head"><h3>Bước 5: Quét mã QR và bấm Assign MFA</h3><p>Màn hình <strong>Set up the authenticator app</strong> gồm 3 mục. Làm lần lượt như sau.</p></header>
+        <header class="walkthrough-head"><h3>Bước 6: Quét mã QR và bấm Assign MFA</h3><p>Màn hình <strong>Set up the authenticator app</strong> gồm 3 mục. Làm lần lượt như sau.</p></header>
         <div class="walkthrough-body">
           <ol class="steps steps-figured"><li><strong>Mục 1: Cài ứng dụng xác thực.</strong> Dùng <strong>Google Authenticator</strong> hoặc <strong>Microsoft Authenticator</strong> trên điện thoại. Nếu chưa có, tải từ App Store hoặc Google Play.</li><li class="step-item">
         <div class="step-text"><strong>Mục 2: Quét mã QR.</strong></div>
-        <ol class="step-sublist"><li>Mở ứng dụng xác thực, bấm thêm tài khoản (dấu <strong>+</strong>) rồi chọn quét mã QR.</li><li>Đưa camera vào mã QR trên màn hình.</li><li>Sau khi quét, ứng dụng hiện một tài khoản mới tên <strong>AWS SSO</strong> kèm username của bạn. Bên dưới là một mã 6 số, cứ 30 giây đổi một lần.</li></ol>
+        <ol class="step-sublist"><li>Mở ứng dụng xác thực, bấm thêm tài khoản (dấu <strong>+</strong>) rồi chọn quét mã QR.</li><li>Đưa camera vào mã QR trên màn hình.</li><li>Sau khi quét, ứng dụng hiện một tài khoản mới tên <strong>AWS SSO</strong> kèm username của người dùng. Bên dưới là một mã 6 số, cứ 30 giây đổi một lần.</li></ol>
 
 
         <figure class="doc-figure">
@@ -536,10 +559,10 @@
     </button>
     <figcaption>Microsoft Authenticator sau khi quét: tài khoản AWS SSO kèm username và mã 6 số</figcaption>
   </figure>
-        <div class="callout info step-note"><p><strong>Hãy lưu lại mã QR này</strong> và cất ở nơi an toàn. Có thể chụp màn hình, hoặc bấm <em>Show secret key</em> để chép khóa bí mật. Bạn sẽ cần mã này khi chia sẻ tài khoản cho người dùng khác trong đơn vị hoặc khi đổi điện thoại. Nếu lỡ chưa lưu, xem phần <strong>Nếu chưa lưu mã QR: đăng ký thêm MFA</strong> ngay bên dưới. Không gửi mã QR qua kênh công khai, vì ai có nó cũng tạo được mã đăng nhập.</p></div>
+        <div class="callout info step-note"><p><strong>Lưu lại mã QR này</strong> và cất ở nơi an toàn. Có thể chụp màn hình, hoặc bấm <em>Show secret key</em> để sao chép khóa bí mật. Mã này cần dùng khi chia sẻ tài khoản cho người dùng khác trong đơn vị hoặc khi đổi điện thoại. Nếu chưa lưu, xem phần <strong>Nếu chưa lưu mã QR: đăng ký thêm MFA</strong> ngay bên dưới. Không gửi mã QR qua kênh công khai, vì bất kỳ ai có mã này đều có thể tạo được mã đăng nhập.</p></div>
       </li><li class="step-item">
         <div class="step-text"><strong>Mục 3: Nhập mã và bấm Assign MFA.</strong></div>
-        <ol class="step-sublist"><li>Xem mã 6 số đang hiện dưới tài khoản <strong>AWS SSO</strong> trong ứng dụng.</li><li>Nhập mã đó vào ô <strong>Authenticator code</strong>. Nếu mã sắp hết 30 giây, hãy chờ mã mới rồi mới nhập.</li><li><strong>Bấm nút Assign MFA.</strong></li></ol>
+        <ol class="step-sublist"><li>Xem mã 6 số đang hiện dưới tài khoản <strong>AWS SSO</strong> trong ứng dụng.</li><li>Nhập mã đó vào ô <strong>Authenticator code</strong>. Nếu mã sắp hết 30 giây, chờ mã mới rồi nhập.</li><li><strong>Bấm nút Assign MFA.</strong></li></ol>
 
 
         <figure class="doc-figure">
@@ -548,12 +571,12 @@
     </button>
     <figcaption>Màn hình Set up the authenticator app: quét QR (đã làm mờ), nhập Authenticator code, bấm Assign MFA</figcaption>
   </figure>
-        <div class="callout warning callout-critical step-note"><p><strong>QUAN TRỌNG: phải bấm Assign MFA thì 2FA mới được gắn vào tài khoản.</strong> Đây là bước hay bị quên nhất. Nhiều người quét QR, nhập mã xong rồi đóng trang luôn. Khi đó ứng dụng vẫn hiện tài khoản AWS SSO, nhưng mã trong đó không dùng được để đăng nhập. Chỉ rời trang sau khi hệ thống báo gắn MFA thành công.</p></div>
+        <div class="callout warning callout-critical step-note"><p><strong>QUAN TRỌNG: phải bấm Assign MFA thì 2FA mới được gắn vào tài khoản.</strong> Đây là bước thường bị bỏ sót nhất. Nếu chỉ quét QR, nhập mã rồi đóng trang, ứng dụng vẫn hiện tài khoản AWS SSO nhưng mã trong đó không dùng được để đăng nhập. Chỉ rời trang sau khi hệ thống báo gắn MFA thành công.</p></div>
       </li></ol>
           <div class="verify-box"><strong>Kết quả cần kiểm chứng:</strong> Hệ thống báo gắn MFA thành công. Chỉ rời trang sau khi thấy thông báo này.</div>
         </div>
       </article><article class="walkthrough">
-        <header class="walkthrough-head"><h3>Nếu chưa lưu mã QR: đăng ký thêm MFA</h3><p>Dùng khi bạn đã kích hoạt xong nhưng chưa lưu mã QR, mà cần chia sẻ mã cho người dùng khác trong đơn vị hoặc chuyển sang điện thoại mới. Bạn cần đăng nhập được bằng thiết bị MFA hiện có.</p></header>
+        <header class="walkthrough-head"><h3>Nếu chưa lưu mã QR: đăng ký thêm MFA</h3><p>Dùng khi đã kích hoạt xong nhưng chưa lưu mã QR, mà cần chia sẻ mã cho người dùng khác trong đơn vị hoặc chuyển sang điện thoại mới. Người dùng cần đăng nhập được bằng thiết bị MFA hiện có.</p></header>
         <div class="walkthrough-body">
           <ol class="steps steps-figured"><li>Đăng nhập AWS access portal (trang <a href="./chapter-11-2-dang-nhap-qua-portal.html"><strong>11.2</strong> Đăng nhập qua AWS access portal</a>).</li><li class="step-item">
         <div class="step-text">Bấm tên tài khoản ở góc phải trên, chọn <strong>Security</strong>.</div>
@@ -593,7 +616,7 @@
 
         <div class="callout info step-note"><p>Mỗi tài khoản có <strong>tối đa 2 thiết bị MFA</strong> loại Authenticator app, và luôn phải còn <strong>ít nhất 1 thiết bị</strong>. Vì vậy chỉ xoá thiết bị cũ khi tài khoản đang có đủ 2 thiết bị.</p></div>
       </li><li class="step-item">
-        <div class="step-text"><strong>Nếu đã có 2 thiết bị:</strong> chọn thiết bị cũ không còn dùng (nút tròn đầu dòng), rồi bấm <strong>Delete</strong>. Không xoá thiết bị bạn đang dùng để đăng nhập. Nếu bỏ qua bước này, khi bấm <strong>Register device</strong> sẽ báo lỗi <strong>You&#39;ve maxed out</strong>.</div>
+        <div class="step-text"><strong>Nếu đã có 2 thiết bị:</strong> chọn thiết bị cũ không còn dùng (nút tròn đầu dòng), rồi bấm <strong>Delete</strong>. Không xoá thiết bị đang dùng để đăng nhập. Nếu bỏ qua bước này, khi bấm <strong>Register device</strong> sẽ báo lỗi <strong>You&#39;ve maxed out</strong>.</div>
 
 
 
@@ -605,7 +628,7 @@
   </figure>
 
       </li><li>Bấm <strong>Register device</strong>.</li><li class="step-item">
-        <div class="step-text">Làm lại như <strong>Bước 4</strong> và <strong>Bước 5</strong> ở trên: chọn <strong>Authenticator app</strong>, quét mã QR mới, nhập mã rồi bấm <strong>Assign MFA</strong>.</div>
+        <div class="step-text">Làm lại như <strong>Bước 5</strong> và <strong>Bước 6</strong> ở trên: chọn <strong>Authenticator app</strong>, quét mã QR mới, nhập mã rồi bấm <strong>Assign MFA</strong>.</div>
 
 
 
@@ -618,7 +641,7 @@
         </section>
         <section id="buoc-tiep-theo">
           <h2>Bước tiếp theo: Đăng nhập</h2>
-          <p>Kích hoạt xong, từ lần sau bạn chỉ cần username, mật khẩu và mã 6 số trong ứng dụng xác thực. Chọn một trong các cách đăng nhập sau:</p><ul class="next-links"><li><a href="./chapter-11-2-dang-nhap-qua-portal.html"><strong>11.2</strong> Đăng nhập qua AWS access portal</a></li><li><a href="./chapter-11-3-dang-nhap-bang-link-quick.html"><strong>11.3</strong> Đăng nhập bằng link Quick</a></li><li><a href="./chapter-11-4-dang-nhap-tren-microsoft-office.html"><strong>11.4</strong> Đăng nhập trên Microsoft Office</a></li></ul>
+          <p>Kích hoạt xong, từ lần sau chỉ cần username, mật khẩu và mã 6 số trong ứng dụng xác thực. Chọn một trong các cách đăng nhập sau:</p><ul class="next-links"><li><a href="./chapter-11-2-dang-nhap-qua-portal.html"><strong>11.2</strong> Đăng nhập qua AWS access portal</a></li><li><a href="./chapter-11-3-dang-nhap-bang-link-quick.html"><strong>11.3</strong> Đăng nhập bằng link Quick</a></li><li><a href="./chapter-11-4-dang-nhap-tren-microsoft-office.html"><strong>11.4</strong> Đăng nhập trên Microsoft Office</a></li></ul>
         </section>
         <section id="loi-thuong-gap">
           <h2>Lỗi thường gặp</h2>
@@ -626,7 +649,7 @@
     <table class="content-table">
 
       <thead><tr><th scope="col">Tình huống</th><th scope="col">Cách xử lý</th></tr></thead>
-      <tbody><tr><td>Link portal báo lỗi hoặc không mở được</td><td>Sử dụng link AWS access portal dự phòng: <a href="https://ssoins-7223f5880341d54d.portal.us-east-1.app.aws" target="_blank" rel="noopener noreferrer">https://ssoins-7223f5880341d54d.portal.us-east-1.app.aws</a><br>Nếu cả hai link đều không mở được, liên hệ Khối CNTT.</td></tr><tr><td>Không nhận được email mã xác minh</td><td>Kiểm tra đúng hộp thư: tài khoản cấp theo đơn vị nhận mã ở <code>&lt;username&gt;@namabank.com.vn</code> (đăng nhập tại <a href="https://mail.namabank.com.vn/" target="_blank" rel="noopener noreferrer">https://mail.namabank.com.vn/</a>), không phải email cá nhân. Sau đó kiểm tra thư mục Spam/Junk, rồi quay lại Bước 1 để gửi lại mã. Nếu vẫn không có, liên hệ quản trị viên để kiểm tra email đã đăng ký.</td></tr><tr><td>Mã xác minh báo hết hạn</td><td>Mã chỉ dùng được trong 10 phút. Làm lại từ Bước 1 để nhận mã mới.</td></tr><tr><td>Đã quét QR nhưng khi đăng nhập báo sai mã MFA</td><td>Gần như chắc chắn là đã quên bấm <strong>Assign MFA</strong>. Liên hệ quản trị viên để đặt lại MFA, xóa tài khoản AWS SSO cũ trong ứng dụng rồi làm lại Bước 5.</td></tr><tr><td>Nhập đúng mã nhưng vẫn báo sai</td><td>Giờ trên điện thoại bị lệch. Bật chế độ ngày giờ tự động, rồi nhập mã ngay khi mã vừa đổi.</td></tr><tr><td>Đổi hoặc mất điện thoại</td><td>Dùng mã QR hoặc secret key đã lưu ở Bước 5 để quét lại trên máy mới. Nếu chưa lưu mã QR nhưng vẫn đăng nhập được, đăng ký thêm MFA trong <strong>Security</strong> (phần <em>Nếu chưa lưu mã QR</em> ở trên). Nếu không còn thiết bị nào để đăng nhập, nhờ quản trị viên đặt lại MFA.</td></tr><tr><td>Báo <strong>You&#39;ve maxed out</strong> khi bấm Register device</td><td>Tài khoản đã có đủ 2 thiết bị MFA. Trong trang <strong>Security</strong>, xoá thiết bị cũ không còn dùng (<strong>Delete</strong>) rồi đăng ký lại.</td></tr><tr><td>Quên mật khẩu</td><td>Ở màn hình nhập mật khẩu, bấm <strong>Forgot password</strong> (Quên mật khẩu). AWS sẽ gửi email xác thực để bạn tự đặt lại mật khẩu. Nếu không nhận được email hoặc vẫn không đặt lại được, hãy liên hệ quản trị viên.</td></tr></tbody>
+      <tbody><tr><td>Link portal báo lỗi hoặc không mở được</td><td>Sử dụng link AWS access portal dự phòng: <a href="https://ssoins-7223f5880341d54d.portal.us-east-1.app.aws" target="_blank" rel="noopener noreferrer">https://ssoins-7223f5880341d54d.portal.us-east-1.app.aws</a><br>Nếu cả hai link đều không mở được, liên hệ Khối CNTT.</td></tr><tr><td>Không đăng nhập được email (báo sai username hoặc mật khẩu)</td><td>Nếu đang sử dụng mật khẩu mặc định, đổi mật khẩu tại <a href="https://changepass.namabank.com.vn/RDWeb/Pages/en-US/password.aspx" target="_blank" rel="noopener noreferrer">https://changepass.namabank.com.vn/RDWeb/Pages/en-US/password.aspx</a> rồi đăng nhập lại <a href="https://mail.namabank.com.vn/" target="_blank" rel="noopener noreferrer">https://mail.namabank.com.vn/</a>. Nếu vẫn báo sai, liên hệ <strong>IT PC Care</strong>. Đối với tài khoản cấp theo đơn vị: đối chiếu lại thông tin trong email <em>Thông tin Email và tài khoản sử dụng công cụ AI Amazon Quick</em> do trưởng đơn vị nhận.</td></tr><tr><td>Không nhận được email mã xác minh</td><td>Kiểm tra đúng hộp thư: tài khoản cấp theo đơn vị nhận mã ở <code>&lt;username&gt;@namabank.com.vn</code> (đăng nhập tại <a href="https://mail.namabank.com.vn/" target="_blank" rel="noopener noreferrer">https://mail.namabank.com.vn/</a>), không phải email cá nhân. Sau đó kiểm tra thư mục Spam/Junk, rồi quay lại Bước 2 để gửi lại mã. Nếu vẫn không có, liên hệ quản trị viên để kiểm tra email đã đăng ký.</td></tr><tr><td>Mã xác minh báo hết hạn</td><td>Mã chỉ dùng được trong 10 phút. Làm lại từ Bước 2 để nhận mã mới.</td></tr><tr><td>Đã quét QR nhưng khi đăng nhập báo sai mã MFA</td><td>Nguyên nhân thường gặp nhất là đã quên bấm <strong>Assign MFA</strong>. Liên hệ quản trị viên để đặt lại MFA, xóa tài khoản AWS SSO cũ trong ứng dụng rồi làm lại Bước 6.</td></tr><tr><td>Nhập đúng mã nhưng vẫn báo sai</td><td>Giờ trên điện thoại bị lệch. Bật chế độ ngày giờ tự động, rồi nhập mã ngay khi mã vừa đổi.</td></tr><tr><td>Đổi hoặc mất điện thoại</td><td>Dùng mã QR hoặc secret key đã lưu ở Bước 6 để quét lại trên máy mới. Nếu chưa lưu mã QR nhưng vẫn đăng nhập được, đăng ký thêm MFA trong <strong>Security</strong> (phần <em>Nếu chưa lưu mã QR</em> ở trên). Nếu không còn thiết bị nào để đăng nhập, liên hệ quản trị viên đặt lại MFA.</td></tr><tr><td>Báo <strong>You&#39;ve maxed out</strong> khi bấm Register device</td><td>Tài khoản đã có đủ 2 thiết bị MFA. Trong trang <strong>Security</strong>, xoá thiết bị cũ không còn dùng (<strong>Delete</strong>) rồi đăng ký lại.</td></tr><tr><td>Quên mật khẩu</td><td>Ở màn hình nhập mật khẩu, bấm <strong>Forgot password</strong> (Quên mật khẩu). AWS sẽ gửi email xác thực để người dùng tự đặt lại mật khẩu. Nếu không nhận được email hoặc vẫn không đặt lại được, liên hệ quản trị viên.</td></tr></tbody>
     </table>
   </div>
         </section>
@@ -636,21 +659,21 @@
           <div class="faq-list">
     <details class="faq-item">
       <summary>Đã quét QR nhưng khi đăng nhập báo sai mã MFA?</summary>
-      <div class="faq-answer"><p>Gần như chắc chắn là đã quên bấm Assign MFA. Liên hệ quản trị viên để đặt lại MFA, xóa tài khoản AWS SSO cũ trong ứng dụng rồi làm lại Bước 5.</p></div>
+      <div class="faq-answer"><p>Nguyên nhân thường gặp nhất là đã quên bấm Assign MFA. Liên hệ quản trị viên để đặt lại MFA, xóa tài khoản AWS SSO cũ trong ứng dụng rồi làm lại Bước 6.</p></div>
     </details>
     <details class="faq-item">
       <summary>Vì sao phải lưu lại mã QR?</summary>
-      <div class="faq-answer"><p>Bạn sẽ cần mã này khi chia sẻ tài khoản cho người dùng khác trong đơn vị hoặc khi đổi điện thoại. Nếu chưa lưu, bạn vẫn đăng ký thêm được thiết bị MFA trong mục Security của portal (tối đa 2 thiết bị). Không gửi mã QR qua kênh công khai.</p></div>
+      <div class="faq-answer"><p>Người dùng sẽ cần mã này khi chia sẻ tài khoản cho người dùng khác trong đơn vị hoặc khi đổi điện thoại. Nếu chưa lưu, vẫn đăng ký thêm được thiết bị MFA trong mục Security của portal (tối đa 2 thiết bị). Không gửi mã QR qua kênh công khai.</p></div>
     </details>
     <details class="faq-item">
       <summary>Quên mật khẩu thì làm sao?</summary>
-      <div class="faq-answer"><p>Ở màn hình nhập mật khẩu, bấm Forgot password. AWS sẽ gửi email xác thực để bạn tự đặt lại mật khẩu. Nếu không nhận được email, liên hệ quản trị viên.</p></div>
+      <div class="faq-answer"><p>Ở màn hình nhập mật khẩu, bấm Forgot password. AWS sẽ gửi email xác thực để người dùng tự đặt lại mật khẩu. Nếu không nhận được email, liên hệ quản trị viên.</p></div>
     </details></div>
         </section>
         <section id="kiem-soat">
           <h2>Kiểm soát tại NAB</h2>
           <div class="callout warning"><strong>Nguyên tắc dừng</strong><p>Nếu không xác định được quyền dữ liệu, tính năng được phép, nguồn kiểm chứng hoặc người chịu trách nhiệm cuối, hãy dừng thao tác và liên hệ Khối CNTT/đơn vị kiểm soát.</p></div>
-          <ul class="risk-list"><li>Chỉ dùng link đăng nhập do NAB công bố; không mở link lạ hoặc trang tự đăng ký tài khoản.</li><li>Mật khẩu, mã MFA và mã QR chỉ chia sẻ trong team được giao dùng chung tài khoản; không gửi qua kênh công khai và không đưa cho người ngoài, kể cả người tự xưng là hỗ trợ kỹ thuật.</li><li>Sau khi vào, kiểm tra account name <code>opba-ai</code> và username của bạn trong menu tài khoản. Nếu sai tài khoản, thiếu menu đã được cấp hoặc thấy quyền rộng bất thường: dừng thao tác và gửi yêu cầu hỗ trợ kèm ảnh đã che dữ liệu nhạy cảm.</li><li>Không dùng tài khoản cá nhân, tài khoản Free/Plus tự tạo hoặc root user cho công việc tại NAB.</li></ul>
+          <ul class="risk-list"><li>Chỉ dùng link đăng nhập do NAB công bố; không mở link lạ hoặc trang tự đăng ký tài khoản.</li><li>Mật khẩu, mã MFA và mã QR chỉ chia sẻ trong team được giao dùng chung tài khoản; không gửi qua kênh công khai và không đưa cho người ngoài, kể cả người tự xưng là hỗ trợ kỹ thuật.</li><li>Sau khi vào, kiểm tra account name <code>opba-ai</code> và username của người dùng trong menu tài khoản. Nếu sai tài khoản, thiếu menu đã được cấp hoặc thấy quyền rộng bất thường: dừng thao tác và gửi yêu cầu hỗ trợ kèm ảnh đã che dữ liệu nhạy cảm.</li><li>Không dùng tài khoản cá nhân, tài khoản Free/Plus tự tạo hoặc root user cho công việc tại NAB.</li></ul>
         </section>
         <section id="nguon">
           <h2>Nguồn chính thức và kiểm chứng</h2>

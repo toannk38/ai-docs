@@ -6,7 +6,7 @@ const { DOCS, task, fig } = require("./common");
 const CAPTURED = { capturedAt: "2026-11-19" };
 
 const shareControls = [
-  "Chỉ chia sẻ với người thực sự cần cho công việc — không chia sẻ công khai, không chia sẻ ra ngoài NAB, không chia sẻ \"phòng khi cần\".",
+  "Chỉ chia sẻ với người thực sự cần cho công việc: không chia sẻ công khai, không chia sẻ ra ngoài NAB, không chia sẻ \"phòng khi cần\".",
   "Mặc định cấp **Can view**; chỉ cấp **Can manage** cho người cùng quản lý nội dung.",
   "Rà soát danh sách Shared with định kỳ (ít nhất mỗi quý) và thu hồi quyền của người không còn tham gia công việc.",
   "Ghi lại ai được cấp quyền, khi nào và vì sao để phục vụ kiểm tra.",
@@ -31,7 +31,7 @@ module.exports = [
     searchKeywords: ["space", "hỏi đáp", "tra cứu", "tài liệu", "sources", "trích dẫn", "specific data"],
     capture: { flow: "q12-1-hoi-dap-space", ...CAPTURED },
     objectives: ["Tra cứu nhanh nội dung trong bộ tài liệu của Space.", "Kiểm tra nguồn trích dẫn trước khi dùng câu trả lời."],
-    prerequisites: ["Bạn là chủ Space hoặc được chia sẻ Space (Can view hoặc Can manage).", "Tài liệu trong Space đã ở trạng thái **Ready** hoặc **Text Ready**."],
+    prerequisites: ["Người dùng là chủ Space hoặc được chia sẻ Space (Can view hoặc Can manage).", "Tài liệu trong Space đã ở trạng thái **Ready** hoặc **Text Ready**."],
     walkthroughs: [
       {
         title: "Hỏi trong khung chat của Space",
@@ -43,7 +43,7 @@ module.exports = [
           { text: "Câu trả lời dựa trên tài liệu trong Space, có chip trích dẫn tới đúng văn bản.", figure: fig("12-1", 4, "Câu trả lời có trích dẫn văn bản luật và nút Sources", "Câu trả lời có trích dẫn") },
           { text: "Bấm **Sources** để xem tài liệu nguồn; mở và đối chiếu điều luật trước khi dùng.", figure: fig("12-1", 5, "Panel Sources liệt kê văn bản nguồn", "Kiểm tra tài liệu nguồn") },
         ],
-        verify: "Câu trả lời trích dẫn đúng văn bản trong Space và bạn đã đối chiếu điều luật được dẫn.",
+        verify: "Câu trả lời trích dẫn đúng văn bản trong Space và người dùng đã đối chiếu điều luật được dẫn.",
       },
       {
         title: "Cách khác: chọn Space từ ô chat ở trang chủ",
@@ -56,11 +56,11 @@ module.exports = [
     ],
     troubleshooting: [
       { symptom: "Quick trả lời ngoài nội dung tài liệu", cause: "Đang hỏi ở ô chat chính với phạm vi All data hoặc có Web search", action: "Hỏi trong khung chat của Space, hoặc chọn **Specific data** → Space; tắt Web search nếu không cần." },
-      { symptom: "Quick báo không tìm thấy thông tin", cause: "Tài liệu chưa xử lý xong, hoặc bạn chưa có quyền với Space", action: "Kiểm tra trạng thái **Ready**; nếu không thấy Space, đề nghị chủ Space chia sẻ." },
+      { symptom: "Quick báo không tìm thấy thông tin", cause: "Tài liệu chưa xử lý xong, hoặc người dùng chưa có quyền với Space", action: "Kiểm tra trạng thái **Ready**; nếu không thấy Space, đề nghị chủ Space chia sẻ." },
     ],
     faqs: [
-      ["Vì sao Quick trả lời ngoài tài liệu của Space?", "Bạn có thể đang hỏi với phạm vi All data hoặc Web search đang bật. Hỏi trong khung chat của Space hoặc chọn Specific data để giới hạn nguồn."],
-      ["Cuộc trò chuyện trong Space được lưu ở đâu?", "Trong lịch sử hội thoại (Recents) của tài khoản bạn. Khi kiểm tra trên tài khoản người được chia sẻ Space, mục Recents của họ chỉ có cuộc trò chuyện của chính họ. Vẫn không đưa dữ liệu không được phép vào câu hỏi."],
+      ["Vì sao Quick trả lời ngoài tài liệu của Space?", "Người dùng có thể đang hỏi với phạm vi All data hoặc Web search đang bật. Hỏi trong khung chat của Space hoặc chọn Specific data để giới hạn nguồn."],
+      ["Cuộc trò chuyện trong Space được lưu ở đâu?", "Trong lịch sử hội thoại (Recents) của tài khoản người dùng. Khi kiểm tra trên tài khoản người được chia sẻ Space, mục Recents của họ chỉ có cuộc trò chuyện của chính họ. Vẫn không đưa dữ liệu không được phép vào câu hỏi."],
       ["Trích dẫn đúng văn bản rồi thì dùng ngay được không?", "Chưa. Mở văn bản nguồn và đối chiếu điều, khoản được dẫn trước khi dùng cho công việc."],
     ],
     controls: [
@@ -93,9 +93,9 @@ module.exports = [
         steps: [
           { text: "Mở **Spaces**, bấm **Create space**.", figure: fig("12-2", 1, "Trang Spaces với nút Create space được khoanh đỏ", "Create space") },
           { text: "Hộp thoại **Create your space**: nhập tên Space (What are you working on?).", figure: fig("12-2", 2, "Hộp thoại Create your space với ô tên Space", "Đặt tên Space") },
-          { text: "Nhập mô tả mục tiêu (What are you trying to achieve?) — giúp Quick trả lời đúng ngữ cảnh — rồi bấm **Create**.", figure: fig("12-2", 3, "Ô mô tả Space đã nhập mục tiêu tra cứu văn bản pháp luật", "Mô tả mục tiêu") },
+          { text: "Nhập mô tả mục tiêu (What are you trying to achieve?), giúp Quick trả lời đúng ngữ cảnh, rồi bấm **Create**.", figure: fig("12-2", 3, "Ô mô tả Space đã nhập mục tiêu tra cứu văn bản pháp luật", "Mô tả mục tiêu") },
         ],
-        verify: "Trang Space mới mở ra với tên và mô tả bạn vừa nhập.",
+        verify: "Trang Space mới mở ra với tên và mô tả vừa nhập.",
       },
       {
         title: "Tải tài liệu lên Space",
@@ -134,7 +134,7 @@ module.exports = [
     searchKeywords: ["chia sẻ", "share", "space", "quyền", "can view", "can manage", "thu hồi"],
     capture: { flow: "q12-3-chia-se-space", ...CAPTURED },
     objectives: ["Chia sẻ Space cho đúng người với quyền tối thiểu.", "Kiểm tra và thu hồi quyền khi cần."],
-    prerequisites: ["Bạn là chủ Space hoặc có quyền **Can manage**.", "Người nhận là user hoặc nhóm nội bộ NAB có nhu cầu công việc."],
+    prerequisites: ["Người dùng là chủ Space hoặc có quyền **Can manage**.", "Người nhận là user hoặc nhóm nội bộ NAB có nhu cầu công việc."],
     tables: [
       {
         caption: "Mức quyền khi chia sẻ Space",
@@ -148,7 +148,7 @@ module.exports = [
     walkthroughs: [
       {
         title: "Chia sẻ Space",
-        intro: "Người nhận chỉ thấy Space sau khi bạn bấm Share.",
+        intro: "Người nhận chỉ thấy Space sau khi người dùng bấm Share.",
         steps: [
           { text: "Mở Space, bấm **Share** ở góc phải.", figure: fig("12-3", 1, "Nút Share trong trang Space được khoanh đỏ", "Share") },
           { text: "Hộp thoại **Share space**: ô tìm người nhận, mức quyền, danh sách **Shared with**, **Copy link**.", figure: fig("12-3", 2, "Hộp thoại Share space", "Hộp thoại chia sẻ") },
@@ -165,7 +165,7 @@ module.exports = [
       { symptom: "Người nhận báo không thấy Space", cause: "Họ đang xem bộ lọc mặc định", action: "Hướng dẫn mở Spaces → **Shared with me**." },
     ],
     faqs: [
-      ["Can view và Can manage khác nhau thế nào?", "Can view: xem tài liệu và hỏi đáp. Can manage: thêm/xoá tài liệu, sửa và chia sẻ tiếp Space — chỉ cấp cho người cùng quản lý."],
+      ["Can view và Can manage khác nhau thế nào?", "Can view: xem tài liệu và hỏi đáp. Can manage: thêm/xoá tài liệu, sửa và chia sẻ tiếp Space, chỉ cấp cho người cùng quản lý."],
       ["Người nhận tìm Space ở đâu?", "Spaces → bộ lọc Shared with me."],
       ["Có chia sẻ ra ngoài NAB được không?", "Không. Chỉ chia sẻ cho user, nhóm nội bộ NAB theo nhu cầu công việc."],
       ["Copy link có cấp quyền cho người nhận link không?", "Không nên coi link là cách cấp quyền. Chỉ gửi link cho người đã có trong Shared with, qua kênh nội bộ được phép."],
@@ -186,7 +186,7 @@ module.exports = [
     searchKeywords: ["agent", "chat agent", "trợ lý", "chọn agent"],
     capture: { flow: "q12-4-dung-agent", ...CAPTURED },
     objectives: ["Chọn đúng agent cho việc cần làm.", "Hỏi agent và kiểm tra nguồn câu trả lời."],
-    prerequisites: ["Agent do bạn tạo hoặc được chia sẻ cho bạn.", "Để agent trả lời từ tài liệu trong Space, bạn cũng cần quyền xem Space đó (xem trang 12.7)."],
+    prerequisites: ["Agent do người dùng tạo hoặc được chia sẻ cho người dùng.", "Để agent trả lời từ tài liệu trong Space, người dùng cũng cần quyền xem Space đó (xem trang 12.7)."],
     walkthroughs: [
       {
         title: "Chọn agent ở ô chat",
@@ -201,7 +201,7 @@ module.exports = [
       },
       {
         title: "Cách khác: từ trang Chat agents",
-        intro: "Trang Chat agents liệt kê agent bạn tạo hoặc được chia sẻ.",
+        intro: "Trang Chat agents liệt kê agent do người dùng tạo hoặc được chia sẻ.",
         steps: [
           { text: "Mở **Chat agents**, bấm **Chat** ở dòng agent cần dùng. Dùng bộ lọc **Show** → **Shared with me** để xem agent người khác chia sẻ.", figure: fig("12-4", 5, "Dòng agent trong trang Chat agents với nút Chat", "Bấm Chat") },
         ],
@@ -209,12 +209,12 @@ module.exports = [
       },
     ],
     troubleshooting: [
-      { symptom: "Agent trả lời không tìm thấy thông tin trong tài liệu", cause: "Bạn chưa có quyền xem Space mà agent dùng làm nguồn", action: "Đề nghị chủ Space chia sẻ Space cho bạn (trang 12.7)." },
+      { symptom: "Agent trả lời không tìm thấy thông tin trong tài liệu", cause: "Người dùng chưa có quyền xem Space mà agent dùng làm nguồn", action: "Đề nghị chủ Space chia sẻ Space cho người dùng (trang 12.7)." },
       { symptom: "Không thấy agent được chia sẻ", cause: "Bộ lọc mặc định là Recently used", action: "Chọn **Show** → **Shared with me**." },
     ],
     faqs: [
       ["Agent khác chat thường thế nào?", "Agent có sẵn vai trò, cách trả lời và nguồn kiến thức (Space) được cấu hình trước, nên phù hợp cho một loại việc lặp lại như tra cứu quy định."],
-      ["Vì sao agent được chia sẻ trả lời không tìm thấy thông tin?", "Agent chỉ đọc được tài liệu mà chính bạn có quyền. Đề nghị chủ Space chia sẻ Space cho bạn."],
+      ["Vì sao agent được chia sẻ trả lời không tìm thấy thông tin?", "Agent chỉ đọc được tài liệu mà chính người dùng có quyền. Đề nghị chủ Space chia sẻ Space cho người dùng."],
     ],
     controls: ["Câu trả lời của agent là bản nháp: mở nguồn và đối chiếu trước khi dùng.", "Không đưa dữ liệu không được phép vào câu hỏi."],
     sources: [DOCS.agents],
@@ -245,7 +245,7 @@ module.exports = [
           { text: "Mở **Chat agents**, bấm **Create chat agent**.", figure: fig("12-5", 1, "Nút Create chat agent được khoanh đỏ", "Create chat agent") },
           { text: "Mô tả agent bằng lời: làm gì, cho ai, dùng nguồn kiến thức nào, giọng văn ra sao.", figure: fig("12-5", 2, "Ô mô tả agent đã nhập yêu cầu trợ lý tra cứu quy định", "Mô tả agent") },
           { text: "Bấm **Generate**: Quick soạn sẵn tên, lời hướng dẫn và gợi ý nguồn kiến thức.", figure: fig("12-5", 3, "Nút Generate được khoanh đỏ", "Generate") },
-          { text: "**Agent persona** — kiểm tra và sửa lời hướng dẫn (Instructions) cho đúng phạm vi; có thể bấm **Refine** để Quick viết lại.", figure: fig("12-5", 4, "Mục Agent persona với lời hướng dẫn tiếng Việt", "Lời hướng dẫn agent") },
+          { text: "**Agent persona**: kiểm tra và sửa lời hướng dẫn (Instructions) cho đúng phạm vi; có thể bấm **Refine** để Quick viết lại.", figure: fig("12-5", 4, "Mục Agent persona với lời hướng dẫn tiếng Việt", "Lời hướng dẫn agent") },
           { text: "**Reference documents** — tài liệu hướng dẫn cách trả lời (mẫu câu trả lời, quy trình). Giới hạn theo thông báo trên màn hình (tối đa 10 tài liệu; trích tối đa 100k ký tự).", figure: fig("12-5", 5, "Mục Reference documents với giới hạn số tài liệu", "Tài liệu tham chiếu") },
           { text: "**Knowledge sources** — Space làm nguồn kiến thức; bấm **Link spaces** để gắn thêm hoặc bỏ Space. **Actions** chỉ dùng khi được phê duyệt.", figure: fig("12-5", 6, "Mục Knowledge sources có Space văn bản pháp luật", "Space làm nguồn kiến thức") },
           { text: "Thử agent trong khung xem trước bên phải: câu trả lời phải dẫn điều luật và trích dẫn tài liệu trong Space.", figure: fig("12-5", 7, "Khung xem trước với câu trả lời của agent", "Thử agent") },
@@ -283,7 +283,7 @@ module.exports = [
     searchKeywords: ["chia sẻ agent", "share agent", "can view", "can manage", "embed"],
     capture: { flow: "q12-6-chia-se-agent", ...CAPTURED },
     objectives: ["Chia sẻ agent đúng người, đúng quyền.", "Bảo đảm người nhận dùng được agent với tài liệu nguồn."],
-    prerequisites: ["Bạn là chủ agent hoặc có quyền Can manage.", "Nếu agent dùng Space làm nguồn, người nhận cũng cần được chia sẻ Space (trang 12.3, 12.7)."],
+    prerequisites: ["Người dùng là chủ agent hoặc có quyền Can manage.", "Nếu agent dùng Space làm nguồn, người nhận cũng cần được chia sẻ Space (trang 12.3, 12.7)."],
     walkthroughs: [
       {
         title: "Chia sẻ agent",
@@ -304,7 +304,7 @@ module.exports = [
       { symptom: "Người nhận không thấy agent", cause: "Bộ lọc mặc định Recently used", action: "Hướng dẫn chọn **Show** → **Shared with me**." },
     ],
     faqs: [
-      ["Chia sẻ agent có chia sẻ luôn tài liệu trong Space không?", "Không. Đã kiểm tra trên tài khoản người nhận: chỉ chia sẻ agent thì agent trả lời không tìm thấy thông tin; phải chia sẻ thêm Space."],
+      ["Chia sẻ agent có đồng thời chia sẻ tài liệu trong Space không?", "Không. Đã kiểm tra trên tài khoản người nhận: chỉ chia sẻ agent thì agent trả lời không tìm thấy thông tin; phải chia sẻ thêm Space."],
       ["Can view và Can manage khác nhau thế nào?", "Can view: dùng agent. Can manage: sửa cấu hình, chia sẻ tiếp agent — chỉ cấp cho người cùng quản lý."],
       ["Copy embed code dùng làm gì?", "Để nhúng agent vào trang khác. Không dùng nếu chưa được Khối CNTT/ATTT cho phép."],
     ],
@@ -328,7 +328,7 @@ module.exports = [
     tables: [
       {
         caption: "Người nhận thấy gì (kiểm tra trên tài khoản người nhận, 19/11/2026)",
-        headers: ["Bạn chia sẻ", "Người nhận thấy", "Agent trả lời từ tài liệu Space?"],
+        headers: ["Người dùng chia sẻ", "Người nhận thấy", "Agent trả lời từ tài liệu Space?"],
         rows: [
           ["Chỉ agent", "Agent trong Chat agents → Shared with me; không thấy Space", "Không — báo không tìm thấy thông tin"],
           ["Agent + Space", "Agent và Space (Spaces → Shared with me)", "Có — có trích dẫn tài liệu"],
@@ -363,7 +363,7 @@ module.exports = [
           { text: "Sau khi được chia sẻ, người nhận thấy Space ở **Spaces** → **Shared with me**.", figure: fig("12-7", 4, "Spaces → Shared with me của người nhận", "Space được chia sẻ") },
           { text: "Người nhận (Can view) mở Space, xem danh sách tài liệu và hỏi đáp; không thêm/xoá tài liệu hay chia sẻ tiếp.", figure: fig("12-7", 5, "Người nhận xem Space được chia sẻ", "Người nhận xem Space") },
         ],
-        verify: "Mỗi lần chia sẻ agent, bạn đã chia sẻ kèm Space nguồn cho đúng người nhận với quyền Can view.",
+        verify: "Mỗi lần chia sẻ agent, người dùng đã chia sẻ kèm Space nguồn cho đúng người nhận với quyền Can view.",
       },
     ],
     troubleshooting: [
@@ -373,7 +373,7 @@ module.exports = [
     faqs: [
       ["Chia sẻ agent có đủ để đồng nghiệp tra cứu tài liệu không?", "Không. Phải chia sẻ cả Space làm nguồn của agent; agent chỉ đọc được tài liệu mà người dùng có quyền."],
       ["Chia sẻ flow, báo cáo nghiên cứu có lưu ý gì?", "Áp dụng cùng nguyên tắc: đúng người, quyền tối thiểu, không ra ngoài NAB. Báo cáo nghiên cứu và tệp xuất là dữ liệu mới, cần nhãn phân loại; xem chương 14 và 15."],
-      ["Lịch sử hội thoại của tôi có được chia sẻ theo không?", "Khi kiểm tra trên tài khoản người nhận, mục Recents của họ chỉ có cuộc trò chuyện của chính họ — không thấy cuộc trò chuyện của người chia sẻ."],
+      ["Lịch sử hội thoại của tôi có được chia sẻ theo không?", "Khi kiểm tra trên tài khoản người nhận, mục Recents của họ chỉ có cuộc trò chuyện của chính họ, không thấy cuộc trò chuyện của người chia sẻ."],
       ["Khi nào phải thu hồi quyền?", "Khi người nhận chuyển việc, dự án kết thúc hoặc khi rà soát định kỳ thấy không còn nhu cầu."],
     ],
     controls: [...shareControls, "Space không bỏ qua phân quyền dữ liệu (RLS/CLS); không tạo bản sao dữ liệu để chia sẻ rộng hơn quyền của nguồn gốc."],

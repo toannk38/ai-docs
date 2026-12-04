@@ -38,15 +38,15 @@ module.exports = [
         intro: "Ví dụ: so sánh quy định về loại hình tổ chức tín dụng giữa các văn bản trong Space văn bản pháp luật.",
         steps: [
           { text: "Mở **Research** trên thanh điều hướng, bấm **New research**.", figure: fig("14-1", 1, "Trang Research với nút New research", "New research") },
-          { text: "**Research objective**: viết mục tiêu cụ thể — câu hỏi, phạm vi, nguồn được dùng, cách trình bày (ví dụ có bảng so sánh, trích số điều).", figure: fig("14-1", 2, "Ô Research objective đã nhập mục tiêu tiếng Việt", "Mục tiêu nghiên cứu") },
+          { text: "**Research objective**: viết mục tiêu cụ thể: câu hỏi, phạm vi, nguồn được dùng, cách trình bày (ví dụ có bảng so sánh, trích số điều).", figure: fig("14-1", 2, "Ô Research objective đã nhập mục tiêu tiếng Việt", "Mục tiêu nghiên cứu") },
           { text: "Bấm **Research mode** để chọn **Fast** hoặc **Deep**.", figure: fig("14-1", 3, "Menu Research mode: Fast 5–10 phút, Deep 20–30 phút", "Chế độ nghiên cứu") },
           { text: "**Web search**: tắt khi chỉ được dùng tài liệu nội bộ đã chọn.", figure: fig("14-1", 4, "Công tắc Web search đã tắt", "Tắt Web search") },
           { text: "Bật **Quick assets** để dùng tài liệu đã có trong Quick (Space, dashboard…).", figure: fig("14-1", 5, "Công tắc Quick assets đã bật", "Bật Quick assets") },
-          { text: "Chọn **Select data and apps** (chỉ dùng nguồn bạn chọn), bấm **Browse**.", figure: fig("14-1", 6, "Hộp thoại Add Quick assets mở từ Browse", "Browse") },
+          { text: "Chọn **Select data and apps** (chỉ dùng nguồn được chọn), bấm **Browse**.", figure: fig("14-1", 6, "Hộp thoại Add Quick assets mở từ Browse", "Browse") },
           { text: "Tab **Spaces**: tích chọn Space cần dùng, bấm **Add**.", figure: fig("14-1", 7, "Space văn bản pháp luật được tích chọn, nút Add", "Chọn Space") },
           { text: "Space đã được thêm (**Spaces (1)**); **Review plan** và **Start researching** sáng lên.", figure: fig("14-1", 8, "Quick assets hiển thị Spaces (1)", "Nguồn đã chọn") },
           { text: "Bấm **Review plan** để xem kế hoạch trước khi chạy.", figure: fig("14-1", 9, "Nút Review plan", "Review plan") },
-          { text: "Kế hoạch: **Topics to explore** (các mục sẽ nghiên cứu); khung **Research** bên phải nêu điểm cần làm rõ, ô **What can I do to make it better?** và **Revise plan** để chỉnh. Kế hoạch ổn thì bấm **Start researching**.", figure: fig("14-1", 10, "Kế hoạch nghiên cứu với Topics to explore và nút Start researching", "Kiểm tra kế hoạch") },
+          { text: "Kế hoạch: **Topics to explore** (các mục sẽ nghiên cứu); khung **Research** bên phải nêu điểm cần làm rõ, ô **What can I do to make it better?** và **Revise plan** để chỉnh. Khi kế hoạch phù hợp, bấm **Start researching**.", figure: fig("14-1", 10, "Kế hoạch nghiên cứu với Topics to explore và nút Start researching", "Kiểm tra kế hoạch") },
         ],
         verify: "Research xuất hiện trong danh sách với trạng thái đang chạy (Investigating topics), sau đó Investigation complete.",
       },
@@ -63,7 +63,7 @@ module.exports = [
     ],
     controls: [
       "Chọn nguồn tối thiểu cần thiết; không kết hợp web với dữ liệu nội bộ khi chưa được duyệt.",
-      "Kiểm tra kế hoạch trước khi chạy; kế hoạch có nguồn chưa duyệt thì sửa lại.",
+      "Kiểm tra kế hoạch trước khi chạy; nếu kế hoạch có nguồn chưa được duyệt thì sửa lại.",
     ],
     sources: [DOCS.research, DOCS.security],
   }),
@@ -95,7 +95,7 @@ module.exports = [
       },
       {
         title: "Tải về và chia sẻ",
-        intro: "Báo cáo là dữ liệu mới — quản lý như tài liệu nội bộ.",
+        intro: "Báo cáo là dữ liệu mới: quản lý như tài liệu nội bộ.",
         steps: [
           { text: "Bấm **Share**: **Share research**, **Download PDF**, **Download Word**, **Add to space**.", figure: fig("14-2", 5, "Menu Share với Download PDF, Download Word, Add to space", "Menu Share") },
           { text: "**Share research**: tìm người nhận, chọn mức quyền, bấm Share; danh sách **Shared with** và **Copy link** như khi chia sẻ Space (12.3).", figure: fig("14-2", 6, "Hộp thoại Share của research", "Chia sẻ research") },

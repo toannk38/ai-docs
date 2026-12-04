@@ -21,12 +21,12 @@ const groups = [
     navTitle: "Bắt đầu với Amazon Quick",
     title: "Bắt đầu với Amazon Quick",
     summary: "Amazon Quick là không gian làm việc có AI của NAB: hỏi đáp, tra cứu tài liệu trong Space, dùng chat agent, nghiên cứu có trích dẫn, xem dashboard và tự động hoá công việc lặp lại.",
-    statusText: "NAB đang sử dụng Amazon Quick. Hãy dùng đúng tài khoản, vai trò và các tính năng được cấp.",
+    statusText: "NAB đang sử dụng Amazon Quick. Sử dụng đúng tài khoản, vai trò và các tính năng được cấp.",
     searchKeywords: ["amazon quick", "quick", "opba-ai", "account name", "bắt đầu"],
     topCallout: {
       tone: "danger",
       title: "Account name tại NAB là opba-ai",
-      text: "Khi trang đăng nhập Amazon Quick hỏi **Quick account name**, mọi người tại NAB đều nhập `opba-ai`. Username và mật khẩu cá nhân chỉ nhập ở bước sau, trên trang đăng nhập.",
+      text: "Khi trang đăng nhập Amazon Quick hỏi **Quick account name**, người dùng tại NAB đều nhập `opba-ai`. Username và mật khẩu cá nhân chỉ nhập ở bước sau, trên trang đăng nhập.",
     },
     objectives: [
       "Biết Amazon Quick dùng để làm gì trong công việc tại NAB và nên bắt đầu từ trang nào.",
@@ -45,7 +45,7 @@ const groups = [
         intro: "Áp dụng cho mọi việc trong chương 11–15:",
         items: [
           "Chỉ đưa vào chat, Space, chat agent, Research hoặc Flow dữ liệu đã được phân loại và được phép sử dụng.",
-          "Tìm kiếm web, tải tệp lên và kết nối tới ứng dụng khác chỉ dùng khi tính năng đó đã được NAB cho phép cho tình huống của bạn.",
+          "Tìm kiếm web, tải tệp lên và kết nối tới ứng dụng khác chỉ dùng khi tính năng đó đã được NAB cho phép cho tình huống của người dùng.",
           "**Private mode**, lịch sử hội thoại và bộ nhớ của Quick không thay thế chính sách dữ liệu của NAB. Không tải tệp nếu chưa rõ dữ liệu được xử lý và lưu giữ thế nào.",
           "Quyền kỹ thuật nhìn thấy một tài nguyên (Space, dashboard, dataset) không thay thế phê duyệt mục đích sử dụng.",
           "Tách việc đọc/tra cứu khỏi hành động ghi dữ liệu; mọi hành động ghi cần phê duyệt và kiểm soát riêng.",
@@ -71,18 +71,18 @@ const groups = [
     ],
     controls: [
       "Chỉ đăng nhập bằng tài khoản NAB; không tự tạo tài khoản Free/Plus hoặc dùng root user cho công việc thường ngày.",
-      "Sau khi đăng nhập, kiểm tra account name `opba-ai`, username của bạn và các mục menu đang thấy. Nếu sai tài khoản, thiếu menu đã được cấp hoặc quyền rộng bất thường: dừng thao tác và gửi yêu cầu hỗ trợ kèm ảnh đã che dữ liệu nhạy cảm.",
+      "Sau khi đăng nhập, kiểm tra account name `opba-ai`, username được cấp và các mục menu đang thấy. Nếu sai tài khoản, thiếu menu đã được cấp hoặc quyền rộng bất thường: dừng thao tác và gửi yêu cầu hỗ trợ kèm ảnh đã che dữ liệu nhạy cảm.",
       "Quyền kỹ thuật nhìn thấy tài nguyên không thay thế phê duyệt mục đích sử dụng.",
       "Tìm kiếm web, tải tệp và kết nối chỉ dùng khi đã được NAB cho phép.",
       "Tách việc đọc khỏi hành động ghi; mọi ghi dữ liệu cần phê duyệt và kiểm soát riêng.",
       "Lịch sử hội thoại, bộ nhớ và chế độ lưu giữ của Quick không thay thế chính sách dữ liệu NAB.",
     ],
     faqs: [
-      ["Lần đầu dùng Amazon Quick cần làm gì?", "Kích hoạt tài khoản theo trang 11.1: nhận mã qua email, đặt mật khẩu mới, đăng ký xác thực 2 lớp và nhớ bấm Assign MFA."],
-      ["Account name của NAB là gì?", "Account name là tên tài khoản Amazon Quick của ngân hàng, mọi người nhập giống nhau: opba-ai. Đây không phải username cá nhân của bạn."],
-      ["Nên bắt đầu từ trang nào?", "Lần đầu dùng: kích hoạt tài khoản ở trang 11.1. Sau đó đăng nhập theo trang 11.2 (portal), 11.3 (link Quick) hoặc 11.4 (Add-in trên Word, Excel, PowerPoint), làm quen giao diện ở 11.5, rồi xem 11.6 Chat với Amazon Quick và chương 12 (Space, chat agent và chia sẻ) — đây là các việc tra cứu dùng nhiều nhất."],
-      ["Vì sao tôi không thấy một số mục trong menu?", "Các mục hiển thị theo quyền được cấp cho tài khoản của bạn. Trang có dấu * là tính năng chỉ một số user được cấp. Nếu thiếu mục đã được cấp, gửi yêu cầu hỗ trợ tới Khối CNTT."],
-      ["Private mode có thay chính sách dữ liệu của NAB không?", "Không. Private mode không dùng và không ghi bộ nhớ hội thoại, nhưng bạn vẫn phải tuân thủ phân loại dữ liệu và quyền truy cập của NAB."],
+      ["Lần đầu dùng Amazon Quick cần làm gì?", "Kích hoạt tài khoản theo trang 11.1: đăng nhập email Nam A Bank, nhận mã qua email, đặt mật khẩu mới, đăng ký xác thực 2 lớp và bấm Assign MFA."],
+      ["Account name của NAB là gì?", "Account name là tên tài khoản Amazon Quick của ngân hàng, người dùng nhập thống nhất: opba-ai. Đây không phải username được cấp cho người dùng."],
+      ["Nên bắt đầu từ trang nào?", "Lần đầu dùng: kích hoạt tài khoản ở trang 11.1. Sau đó đăng nhập theo trang 11.2 (portal), 11.3 (link Quick) hoặc 11.4 (Add-in trên Word, Excel, PowerPoint), làm quen giao diện ở 11.5, rồi xem 11.6 Chat với Amazon Quick và chương 12 (Space, chat agent và chia sẻ), đây là các việc tra cứu dùng nhiều nhất."],
+      ["Vì sao tôi không thấy một số mục trong menu?", "Các mục hiển thị theo quyền được cấp cho tài khoản của người dùng. Trang có dấu * là tính năng chỉ một số user được cấp. Nếu thiếu mục đã được cấp, gửi yêu cầu hỗ trợ tới Khối CNTT."],
+      ["Private mode có thay chính sách dữ liệu của NAB không?", "Không. Private mode không dùng và không ghi bộ nhớ hội thoại, nhưng người dùng vẫn phải tuân thủ phân loại dữ liệu và quyền truy cập của NAB."],
       ["Kết quả do Quick tạo có dùng ngay cho báo cáo được không?", "Không. Kết quả AI là bản nháp; cần mở nguồn, đối chiếu số liệu và có người kiểm tra chịu trách nhiệm trước khi dùng."],
     ],
     sources: [DOCS.whatIs, DOCS.howWorks, DOCS.signIn, DOCS.security],
@@ -125,7 +125,7 @@ const groups = [
     ],
     controls: [
       "Chỉ thêm vào Space hoặc agent tài liệu đã được phân loại và chủ sở hữu dữ liệu phê duyệt; dọn tài liệu hết hiệu lực.",
-      "Chỉ chia sẻ Space/agent với người thực sự cần — không chia sẻ công khai, không chia sẻ ra ngoài NAB, không chia sẻ \"phòng khi cần\".",
+      "Chỉ chia sẻ Space/agent với người thực sự cần: không chia sẻ công khai, không chia sẻ ra ngoài NAB, không chia sẻ \"phòng khi cần\".",
       "Cấp quyền thấp nhất đủ cho công việc; chỉ người quản lý nội dung mới có quyền sửa hoặc chia sẻ lại.",
       "Rà soát người được chia sẻ định kỳ (ít nhất mỗi quý) và thu hồi quyền của người không còn tham gia công việc.",
       "Ghi lại ai được cấp quyền, khi nào và vì sao để phục vụ kiểm tra.",
@@ -137,7 +137,7 @@ const groups = [
       ["Chat agent có được huấn luyện lại trên tài liệu tham chiếu không?", "Không. Agent tra cứu tài liệu tham chiếu mỗi lần trả lời, không huấn luyện lại mô hình."],
       ["Có chia sẻ Space hoặc agent ra ngoài NAB được không?", "Không. Chỉ chia sẻ với người dùng, nhóm nội bộ theo chính sách NAB."],
       ["Ai được tạo Space và chat agent?", "Mọi user Amazon Quick tại NAB. Nếu không thấy nút tạo mới, gửi yêu cầu hỗ trợ tới Khối CNTT."],
-      ["Chia sẻ agent có chia sẻ luôn tài liệu trong Space gắn với agent không?", "Xem trang 12.7 Lưu ý khi chia sẻ — nội dung đã được kiểm tra trên tài khoản người nhận."],
+      ["Chia sẻ agent có chia sẻ luôn tài liệu trong Space gắn với agent không?", "Xem trang 12.7 Lưu ý khi chia sẻ: nội dung đã được kiểm tra trên tài khoản người nhận."],
     ],
     sources: [DOCS.spaces, DOCS.spacesSharing, DOCS.agents, DOCS.security],
   }),
@@ -172,8 +172,8 @@ const groups = [
       ],
       tables: [
         {
-          caption: "Bạn cần gì → dùng trang nào",
-          headers: ["Bạn cần", "Dùng", "Trang"],
+          caption: "Cần làm gì → dùng trang nào",
+          headers: ["Nhu cầu", "Dùng", "Trang"],
           rows: [
             ["Xem số liệu đã có báo cáo sẵn, hỏi nhanh một con số", "Dashboard", "13.1"],
             ["Hỏi chi tiết theo cột, theo kỳ trên một bộ dữ liệu", "Chat với dataset", "13.2"],
@@ -224,7 +224,7 @@ const groups = [
     slug: "chapter-14-amazon-quick-research.html",
     navTitle: "Nghiên cứu với Quick Research",
     title: "Nghiên cứu có trích dẫn với Quick Research",
-    summary: "Quick Research tổng hợp báo cáo nghiên cứu từ các nguồn bạn chọn và gắn trích dẫn cho từng nhận định. Báo cáo chỉ là bản nháp cho tới khi được kiểm chứng.",
+    summary: "Quick Research tổng hợp báo cáo nghiên cứu từ các nguồn được chọn và gắn trích dẫn cho từng nhận định. Báo cáo chỉ là bản nháp cho tới khi được kiểm chứng.",
     statusText: "NAB đang sử dụng Quick Research. Chỉ dùng nguồn, tệp tải lên và tìm kiếm web được phép.",
     searchKeywords: ["research", "nghiên cứu", "trích dẫn", "citation", "báo cáo"],
     objectives: [
@@ -234,7 +234,7 @@ const groups = [
     ],
     prerequisites: [
       "Mọi user Amazon Quick tại NAB được dùng Quick Research.",
-      "Chỉ dùng nguồn được phép: tệp đã phân loại, Space và dashboard bạn có quyền; tìm kiếm web chỉ dùng khi được NAB cho phép.",
+      "Chỉ dùng nguồn được phép: tệp đã phân loại, Space và dashboard được cấp quyền; tìm kiếm web chỉ dùng khi được NAB cho phép.",
       "Không kết hợp nguồn web với dữ liệu nội bộ nếu việc kết hợp chưa được ATTT và chủ sở hữu dữ liệu duyệt.",
     ],
     sections: [
@@ -252,7 +252,7 @@ const groups = [
       },
     ],
     controls: [
-      "Chọn nguồn tối thiểu cần thiết — không chọn toàn bộ Space và dashboard cho tiện.",
+      "Chọn nguồn tối thiểu cần thiết, không chọn toàn bộ Space và dashboard cho tiện.",
       "Không đưa dữ liệu nhạy cảm của NAB vào mục tiêu nghiên cứu hoặc từ khoá tìm kiếm web.",
       "Kiểm tra và điều chỉnh kế hoạch nghiên cứu trước khi chạy; kế hoạch quá rộng hoặc có nguồn chưa duyệt thì sửa mục tiêu.",
       "Trích dẫn không bảo đảm nhận định đúng: mở nguồn, đọc đủ ngữ cảnh, đối chiếu ít nhất hai nguồn độc lập; loại bỏ nhận định không kiểm chứng được.",
@@ -261,7 +261,7 @@ const groups = [
     ],
     faqs: [
       ["Trích dẫn có bảo đảm nhận định đúng không?", "Không. Trích dẫn có thể chỉ khớp một phần hoặc bị diễn giải sai; luôn mở nguồn, đọc bối cảnh và đối chiếu chéo."],
-      ["Kế hoạch nghiên cứu quá rộng — có bỏ qua bước kiểm tra được không?", "Không. Điều chỉnh mục tiêu và nguồn trước khi chạy; kế hoạch rộng tốn thời gian và có thể lấy dữ liệu ngoài phạm vi."],
+      ["Kế hoạch nghiên cứu quá rộng: có bỏ qua bước kiểm tra được không?", "Không. Điều chỉnh mục tiêu và nguồn trước khi chạy; kế hoạch rộng tốn thời gian và có thể lấy dữ liệu ngoài phạm vi."],
       ["Có dùng kết quả nghiên cứu trực tiếp cho quyết định được không?", "Không. Người kiểm tra phải kiểm chứng, biên tập, thêm giới hạn và xác nhận trước khi dùng."],
       ["Có chia sẻ báo cáo qua email cá nhân được không?", "Không. Lưu báo cáo vào kho NAB, gắn nhãn phân loại và chia sẻ với đúng người dùng, nhóm trong môi trường được phép."],
     ],
@@ -305,7 +305,7 @@ const groups = [
             headers: ["Loại", "Dùng khi", "Ai được dùng"],
             rows: [
               ["Flow", "Việc lặp lại vài bước: tóm tắt, soạn nháp, phân tích nhanh theo mẫu", "Mọi user"],
-              ["App (*)", "Ứng dụng nhỏ cho nhóm (vd theo dõi yêu cầu); là bản mẫu, không mặc nhiên là hệ thống chính thức", "Một số user"],
+              ["App (*)", "Ứng dụng nhỏ cho nhóm (ví dụ: theo dõi yêu cầu); là bản mẫu, không mặc nhiên là hệ thống chính thức", "Một số user"],
               ["Automation (*)", "Quy trình nhiều bước, nhiều hệ thống, cần giám sát vận hành", "Một số user, có Khối CNTT tham gia"],
             ],
           },
@@ -326,7 +326,7 @@ const groups = [
       ["Flow khác Automation thế nào?", "Flow dành cho việc lặp lại vài bước của cá nhân hoặc nhóm; Automation dành cho quy trình nhiều bước, nhiều hệ thống, cần giám sát vận hành và có Khối CNTT tham gia."],
       ["Flow có tự ghi dữ liệu vào hệ thống khác được không?", "Chỉ khi đã kiểm tra hợp lệ, phê duyệt và UAT; NAB mặc định giữ bước xác nhận cho mọi hành động ghi."],
       ["Có kiểm thử flow trực tiếp trên dữ liệu thật được không?", "Không. Kiểm thử bằng dữ liệu giả lập và đích kiểm thử trước."],
-      ["Lịch chạy bị dừng — làm gì?", "Kiểm tra kết nối, phiên bản, quyền chia sẻ và lịch sử chạy; không tự đổi thông tin đăng nhập của môi trường chính thức, báo người chịu trách nhiệm."],
+      ["Lịch chạy bị dừng: cần làm gì?", "Kiểm tra kết nối, phiên bản, quyền chia sẻ và lịch sử chạy; không tự đổi thông tin đăng nhập của môi trường chính thức, báo người chịu trách nhiệm."],
     ],
     sources: [DOCS.flows, DOCS.schedules, DOCS.automate, DOCS.security],
   }),
