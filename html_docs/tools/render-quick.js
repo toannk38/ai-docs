@@ -212,7 +212,8 @@ function renderQuickTask(page, ctx) {
   add("muc-tieu", "Mục tiêu", inlineList(page.objectives || []));
   add("dieu-kien", "Điều kiện và quyền tại NAB", inlineList(page.prerequisites || []));
   if (page.concepts) add("hieu-nhanh", "Hiểu nhanh", renderConcepts(page.concepts));
-  if (page.linkBoxes?.length || page.tables?.length) add("thong-tin", "Thông tin cần dùng", renderLinkBoxes(page.linkBoxes) + renderTables(page.tables));
+  // Trang không có ô link mà chỉ có bảng: đặt tên mục theo tên bảng (infoTitle) thay cho "Thông tin cần dùng".
+  if (page.linkBoxes?.length || page.tables?.length) add("thong-tin", page.linkBoxes?.length ? "Thông tin cần dùng" : page.infoTitle || "Thông tin cần dùng", renderLinkBoxes(page.linkBoxes) + renderTables(page.tables));
   add(
     "cac-buoc",
     "Các bước thực hiện",

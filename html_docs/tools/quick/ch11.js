@@ -74,12 +74,8 @@ module.exports = [
       "**Điện thoại đã cài một trong hai ứng dụng xác thực**: Google Authenticator hoặc Microsoft Authenticator.",
       `**Đường dẫn đăng nhập (portal URL)** của tài khoản Live: ${link(PORTAL)}\nNếu link này báo lỗi hoặc không mở được, sử dụng link dự phòng: ${link(PORTAL_BACKUP)}`,
     ],
-    linkBoxes: [
-      { label: "Link AWS access portal", url: PORTAL },
-      { label: "Link AWS access portal dự phòng", url: PORTAL_BACKUP },
-      { label: "Link đăng nhập email Nam A Bank (nhận mã OTP)", url: MAIL_URL },
-      { label: "Link đổi mật khẩu email (khi đang sử dụng mật khẩu mặc định)", url: CHANGE_PASS_URL },
-    ],
+    // Không dùng ô link: các link đã có trong từng bước.
+    infoTitle: "Cách đọc thông tin tài khoản",
     tables: [
       {
         caption: "Cách đọc thông tin tài khoản cấp theo đơn vị",
@@ -95,7 +91,7 @@ module.exports = [
     walkthroughs: [
       {
         title: "Bước 1: Đăng nhập email Nam A Bank",
-        intro: "Thực hiện bước này **trước** khi kích hoạt vì mã xác minh ở Bước 3 sẽ được gửi về email này. Đối với tài khoản cấp theo đơn vị, thông tin email và tài khoản sử dụng Amazon Quick đã được bàn giao cho **trưởng đơn vị** qua email có tiêu đề **\"Thông tin Email và tài khoản sử dụng công cụ AI Amazon Quick\"**. Liên hệ trưởng đơn vị để nhận thông tin đăng nhập.",
+        intro: "Đối với tài khoản cấp theo đơn vị, thông tin email và tài khoản sử dụng Amazon Quick đã được bàn giao cho **trưởng đơn vị** qua email có tiêu đề **\"Thông tin Email và tài khoản sử dụng công cụ AI Amazon Quick\"**.\nLiên hệ trưởng đơn vị để nhận thông tin đăng nhập.",
         steps: [
           `Truy cập ${MAIL} và đăng nhập bằng email, mật khẩu được cấp.`,
           `**Nếu đang sử dụng mật khẩu mặc định**, đổi mật khẩu trước tại ${CHANGE_PASS}, sau đó quay lại ${MAIL} để đăng nhập bằng mật khẩu mới.`,
@@ -275,10 +271,6 @@ module.exports = [
       activatedPrereq,
       "Có username, mật khẩu và ứng dụng xác thực trên điện thoại (tài khoản **AWS SSO**) để lấy mã 6 số.",
     ],
-    linkBoxes: [
-      { label: "Link AWS access portal (dùng link này trước)", url: PORTAL },
-      { label: "Link dự phòng (khi link chính không mở được, hỗ trợ IPv6)", url: PORTAL_BACKUP },
-    ],
     walkthroughs: [
       {
         title: "Đăng nhập và mở Amazon Quick",
@@ -337,9 +329,8 @@ module.exports = [
       activatedPrereq,
       "Có username, mật khẩu và ứng dụng xác thực (tài khoản **AWS SSO**) để lấy mã 6 số.",
     ],
-    linkBoxes: [
-      { label: "Link Quick của tài khoản Live (nên lưu bookmark)", url: QUICK_LINK, note: "Link đã chứa account name `opba-ai`; nếu trang vẫn hỏi account name, nhập `opba-ai`." },
-    ],
+    // Không dùng ô link: link đã có trong bước thực hiện.
+    infoTitle: "Account name khác Username thế nào",
     tables: [
       {
         caption: "Account name khác Username thế nào",
@@ -356,7 +347,7 @@ module.exports = [
       {
         title: "Đăng nhập bằng link Quick",
         steps: [
-          `Vào link Quick của tài khoản Live: ${link(QUICK_LINK)}`,
+          `Vào link Quick của tài khoản Live (nên lưu bookmark): ${link(QUICK_LINK)}`,
           {
             text: "Nếu trang hỏi **account name**, nhập `opba-ai` rồi bấm tiếp tục (**Next**).",
             preWarning: "**Lưu ý:** ô account name là tên tài khoản Quick của ngân hàng (`opba-ai`), **không phải username được cấp**. Đây là lỗi thường gặp nhất khi đăng nhập bằng link.",

@@ -185,6 +185,7 @@ body:has(.site-layout.right-collapsed) .right-sidebar-expand { display: inline-f
 .walkthrough-head { padding: 17px 20px; background: linear-gradient(120deg, var(--nab-blue-dark), var(--nab-blue)); color: #fff; }
 .walkthrough-head h3 { margin: 0; color: #fff; font-size: 1rem; }
 .walkthrough-head p { margin: 5px 0 0; color: #dceefa; font-size: .86rem; }
+.walkthrough-head a, .walkthrough-head a:hover { color: #fff; text-decoration-color: rgba(255, 255, 255, .7); }
 .walkthrough-body { padding: 19px 20px 20px; }
 .steps { margin: 0; padding: 0; counter-reset: step; list-style: none; }
 .steps li { position: relative; min-height: 37px; margin: 0 0 13px; padding-left: 44px; counter-increment: step; }
